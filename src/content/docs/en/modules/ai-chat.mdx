@@ -1,127 +1,127 @@
 ---
-title: 'TeleTraff: How to run AI chat in Telegram?'
-description: Running AI chat in TeleTraff — selecting target chats, the conversation goal, rules and prompt, text preview and reading results.
-lastUpdated: 2026-08-01
+title: 'Neurochat in Telegram: setup, account personas and pricing in TeleTraff (2026)'
+description: 'Neurochat in Telegram 2026: accounts in topic chats with personas and a reply preview in TeleTraff. Setup, limits, pricing. 3 days free.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-AI chat puts your accounts into conversations in selected chats: they reply according to the rules
-and instruction you set. Unlike [AI commenting](/en/modules/neurocommenting/), where a reply is left
-under a post, this is a live dialogue.
+Neurochat in TeleTraff puts your accounts into topic group chats, and they talk there like ordinary members: reply on topic, pick up on others' lines and start new topics themselves. Each account has its own persona, so five accounts in one chat sound like five different people. And when a person writes to the account in DMs after the conversation, a Dialogs campaign can pick it up.
 
-The module overview lives on the [AI chat page](https://teletraff.com/en/modules/neurochatting).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need before launch
+- Module page: [teletraff.com/en/modules/neurochatting](https://teletraff.com/en/modules/neurochatting)
+- What it is and what it costs: [teletraff.com/en/neurochatting](https://teletraff.com/en/neurochatting)
 
-- **Warmed-up accounts with proxies.** A dialogue demands more of an account than a single action.
-- **A dataset of target chats** your accounts can reach.
-- **Access to a language model** — the panel's shared provider or your own key.
-- **A clear conversation goal.** Without one the model will write polite emptiness.
+## What you get
 
-## How to launch
+- Three conversation modes, and you can combine them: “On triggers” (words and phrases that the panel checks, not the AI), “Join conversations” (the account picks the moment itself, on by default), “Start discussions” (a new topic by your instruction once per set interval).
+- Personas. A shared instruction for the campaign, plus a name, role and style for each account. The persona adds to the instruction and does not cancel its restrictions.
+- A reply preview before launch: the panel shows what the account would do (“Will reply”, “Will skip”, “Will wait for more context”) and explains why. Nothing goes to Telegram.
+- From 2 to 100 accounts in one chat. One account replies to a person's message, and they reply to each other at most three messages in a row.
+- Live behaviour: a pause before replying, a “read” mark, typing, a reply as a reply. If the conversation has already moved on, the stale reply is not sent.
+- Working hours, for example 10:00 to 20:00: the rest of the time the accounts sleep, and after waking up they reply only to people who addressed them personally.
+- DMs after the chat go to a Dialogs campaign: with its own rules, knowledge, showcase and stages.
 
-<Steps>
+## Module at a glance
 
-1. **Select accounts and the dataset of target chats.**
+| Parameter | Value |
+| --- | --- |
+| Where chats come from | “From a list” (the accounts join themselves, the pause is set by “Group join delay”) or “Existing memberships” (they work where they already are) |
+| By default | one account runs one chat, a chat can be assigned to a specific account |
+| Accounts in one chat | from 2 to 100 |
+| Joins | no more than 30 new groups per account per run |
+| Run duration | no longer than 72 hours, stop by time or by message count |
+| Context | by default the account reads the last 20 messages before deciding |
+| Memory | tied to the campaign and the chat, survives runs |
+| Language | the account writes only in the allowed languages |
+| Materials | the “About the product” field accepts text, TXT or MD |
 
-   <figure>
-     <img src="/screenshots/neurochatting-setup.webp" alt="TeleTraff AI chat setup screen with accounts, target chats, conversation goal and prompt" width="1264" height="1080" loading="lazy" />
-     <figcaption>AI chat settings: accounts, target chats, conversation goal, rules and prompt.</figcaption>
-   </figure>
+## How to start Neurochat in three steps
 
-2. **Set the conversation goal and the rules.**
+1. Create a campaign: choose accounts and groups, as a list or “Existing memberships”.
+2. Mark when to talk, write the instructions and check a reply in “Reply preview”.
+3. Set a duration or a number of messages and the working hours, save and start.
 
-   The goal defines what the account steers the conversation towards. The rules set the boundaries:
-   when to join a dialogue and when to stay quiet.
+Only a saved campaign can be started, and one campaign can be started as many times as you like. You can edit the instruction on the fly: runs tab, “Run instructions”, “Apply to this run”. The edit applies only to this run.
 
-3. **Write the prompt.**
+## Example of a working instruction for a crypto chat
 
-   Describe who is speaking and why they are in this chat. Ask for short replies on topic and
-   explicitly forbid filler phrases — those are what give automation away.
+> You are an ordinary chat member, you have traded crypto for a couple of years, mostly BTC and ETH futures. Not an admin, not a seller, not a bot. Answer newcomers on point and briefly. Do not advertise your channel. Never drop links in the chat. Do not promise profit, do not give entry points, do not name percentages. Write like in a messenger: one or two sentences, no lists. If the topic is unfamiliar or the argument has turned into insults, stay silent.
 
-4. **Check the target and the text preview** before launch.
+The full version and other starting points: [Telegram prompts](https://teletraff.com/en/telegram-prompts).
 
-5. **Start the job and review the results.**
+## Module interface
 
-</Steps>
+![Telegram Neurochat in TeleTraff: a campaign with accounts, chats, conversation modes and instructions](https://teletraff.com/modules/shots/en/neurochatting-setup.webp)
 
-## How to sound natural
+![Telegram Neurochat in TeleTraff: reply preview of an account on a sample conversation](https://teletraff.com/modules/shots/en/neurochatting-preview.webp)
 
-<Aside type="caution" title="What gives automation away">
-Generic off-topic phrases, identical replies from different accounts, instant answers to every
-message and insistently returning to the same subject. People in the chat notice all of this faster
-than any filter does.
-</Aside>
+![Telegram Neurochat in TeleTraff: stop condition, context and memory, working hours](https://teletraff.com/modules/shots/en/neurochatting-limits.webp)
 
-A live participant does not answer everything, sometimes stays quiet and speaks to the point.
-That is exactly what the rules for joining a dialogue are for.
+![Telegram Neurochat in TeleTraff: several accounts in one chat](https://teletraff.com/modules/shots/en/neurochatting-shared.webp)
 
-## A safe test run
+![Telegram Neurochat in TeleTraff: run result by chats, read, reply decisions, confirmed replies](https://teletraff.com/modules/shots/en/neurochatting-results.webp)
 
-<Steps>
+## Limits and platform rules
 
-1. Take **one warmed-up account** and **a test chat of your own**.
-2. Set a narrow conversation goal and a short prompt.
-3. Write a few messages from another account and watch how the module replies.
-4. Judge the text as a chat participant would, not as an operator: does it read like a person?
-
-</Steps>
-
-## Why an account may not have replied
-
-- The rules did not call for joining that dialogue.
-- The model did not respond or returned empty text — no placeholder is substituted.
-- The account hit its action limit or is waiting out a pause.
-- The chat is unavailable to the account, or sending is restricted there.
-- Telegram asked to wait (FloodWait) — the thread pauses.
+- An account joins no more than 30 new groups per run. The rest goes to the next run, or join in advance and work with “Existing memberships”.
+- If a group admits by request, the account waits for approval.
+- The account does not reply to messages written in the chat before launch: it needs that history only to understand the conversation.
+- An admin can delete a message. The panel checks it a few seconds after sending, a deleted one is marked “Removed after sending” and is not sent again. The automatic blocklist removes chats where the accounts' messages get deleted.
+- Write in chats where this kind of conversation is not forbidden by the rules.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| Replying to every message | the clearest sign of a bot in a chat |
-| One prompt for all accounts | replies become recognisably identical |
-| An insistent goal in every reply | participants and moderators react quickly |
-| Launching on accounts that were not warmed up | restrictions arrive before results |
+| More accounts than chats | the extra ones sit idle until “Let several accounts into one chat” is on |
+| The same manner on all accounts | without personas the conversation looks like a choir, fill in “Account instructions” |
+| Accounts' messages get deleted in the chat | the automatic blocklist triggers, such chats are skipped; in the example instruction links are forbidden |
+| No working hours | the accounts work around the clock |
 
-## Limits, user consent and platform rules
+## Questions and answers
 
-AI chat holds conversations with real people on your behalf — the most sensitive form of automation
-in the panel.
+**How is Neurochat different from Dialogs?**
+Neurochat talks in groups, Dialogs handle DMs. Together they cover the whole path: the account gets to know a person in the chat, and when that person writes in DMs, the selected Dialogs campaign replies.
 
-- Take part only in chats where such activity is appropriate and not forbidden by community rules.
-- Do not pass automated answers off as expert consultation where a person expects a live specialist.
-- Responsibility for what is said lies with the operator: an instruction to a model does not
-  remove that.
-- Telegram's rules and the rules of the specific chat take precedence over job settings.
+**How many groups can one account handle?**
+There is no limit on the number of chats it reads. The account joins no more than 30 new groups per run.
 
-See [Responsible use](/en/responsible-use/).
+**Can I put several accounts in one chat?**
+Yes, from 2 to 100 per chat. One of them replies to a person's message, and they reply to each other at most three messages in a row.
 
-## FAQ
+**Will the accounts write at night?**
+If “Working hours” is on, no. Without working hours the accounts work around the clock.
 
-**How does AI chat differ from AI commenting?**
-AI commenting leaves a reply under a new channel post. AI chat takes part in a dialogue in a chat.
+**Can I edit the instruction without stopping the run?**
+Yes: “Run instructions”, then “Apply to this run”. The edit applies until the end of this run, and the campaign stays as it was.
 
-**Can it work without an AI provider?**
-No. Replies are generated by a model, so access to one is required.
+**How is Neurochat different from AI commenting?**
+AI commenting writes under channel posts, Neurochat holds a conversation in groups. More about [AI commenting](/en/modules/neurocommenting/).
 
-**What if the model does not respond?**
-No message is sent and the reason stays in the results. No template placeholder is substituted.
+**How do I bring a dead or quiet Telegram chat to life with Neurochat?**
+Turn on the “Start discussions” mode: once per set interval the account starts a new topic by your instruction. Put from 2 to 100 of your own accounts with different personas in the chat, and a live conversation appears. The accounts reply to each other at most three messages in a row, then wait for a real person.
 
-**Does the account reply to every message?**
-Not if the rules are set sensibly. Replying to everything is the main sign of a bot.
+## How much Neurochat costs in TeleTraff
 
-**Can I stop a single account?**
-Yes, pause and stop apply to an individual line.
+The module has no separate price. It comes with any paid plan. Per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. Threads are counted separately in each module, so Neurochat does not take them away from AI commenting or warm-up. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
 
-## Related guides
+## Related modules
 
-- [How to run AI commenting in Telegram?](/en/modules/neurocommenting/) — the neighbouring AI module
-- [How to run messaging in Telegram?](/en/modules/messaging/) — when you need one message, not a dialogue
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/)
+- [Dialogs](/en/modules/dialogs/)
+- [AI commenting](/en/modules/neurocommenting/)
+- [Account warm-up](/en/modules/account-warmup/)
+- [Account pools](/en/modules/account-pools/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
 - [Responsible use](/en/responsible-use/)
 
 ---
 
-Official module page: [Telegram AI chat](https://teletraff.com/en/modules/neurochatting)
+Official module page: [teletraff.com/en/modules/neurochatting](https://teletraff.com/en/modules/neurochatting)

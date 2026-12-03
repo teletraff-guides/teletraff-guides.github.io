@@ -1,99 +1,94 @@
 ---
-title: 'TeleTraff: How to submit a Telegram report through TeleTraff?'
-description: The TeleTraff report log — choosing the target and category, checking the plan, saving results and the limits of acceptable use.
-lastUpdated: 2026-08-01
+title: 'Telegram Reporter: complaints about fraud, scams and stolen content in TeleTraff (2026)'
+description: 'Telegram Reporter 2026: complaints about fraud, scams and stolen content in TeleTraff. Complaint reasons, limits and a breakdown of every submission.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-The module prepares submissions to Telegram about a single target or a sequence of targets from
-a dataset, with a category and a saved result.
+The Reporter in TeleTraff files complaints from your accounts against a channel, chat, user or a specific message: one target or a saved dataset. You pick a reason from Telegram's own list and see for every submission what Telegram answered. The module is meant for **real violations**: fraud, scams, stolen content, impersonation of your brand.
 
-The section overview lives on the [report log page](https://teletraff.com/en/modules/reporter).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-<Aside type="caution" title="Read this before configuring anything">
-The module is intended for reports about **genuine violations**: fraud, content theft, someone
-impersonating your brand. Mass reports against legitimate resources are abuse that harms your own
-accounts first and does not produce the result you might expect.
+- Module page: [teletraff.com/en/modules/reporter](https://teletraff.com/en/modules/reporter)
 
-A report is a submission to the platform, not a tool for influencing competitors.
-</Aside>
+## What you get
 
-## What you need before launch
+- One target or a dataset of targets. For one target the type is chosen separately: a user, a channel or chat, a specific message. The accounts walk a dataset in turn, and you can build it with a [parser](/en/modules/parsers/) or enter it by hand.
+- Complaint reasons, the same categories Telegram offers: spam (the default), scam or fraud, violence, illegal goods and services, illegal 18+ content, personal data, copyright, “Dislike”, “Not illegal but should be removed”, “Other” with a free description.
+- Several reasons at once. The “Shuffle” switch alternates them between submissions so complaints do not go out as carbon copies.
+- Load across accounts: “Number of submissions” from 1 to 100 per run and “Per-account limit” also up to 100.
+- An access check on the target before launch: accounts do not spend attempts on something already unavailable.
+- Results: by account you see how many complaints were sent, and the “Results” tab collects the outcomes confirmed by the server. A refusal is shown with its reason.
 
-- **Accounts with proxies.**
-- **A specific target** or a dataset of targets.
-- **Grounds.** The report category must match what is actually happening.
+## Module at a glance
 
-## How to submit
+| Parameter | Value |
+| --- | --- |
+| Targets | one target (user, channel or chat, message) or a dataset of targets |
+| Reasons | Telegram categories, you can pick several, “Spam” by default |
+| Number of submissions | from 1 to 100 per run |
+| Per-account limit | up to 100 |
+| What the log records | the fact that the report was filed and Telegram's answer for each submission, not the platform's decision |
+| Control | pause and stop of the run |
 
-<Steps>
+## How to file a complaint in Telegram through the panel in three steps
 
-1. **Select accounts and the target** — one or a dataset of targets.
+1. Choose accounts and a target: one or a dataset of targets.
+2. Set the target type, the complaint reasons and the number of submissions.
+3. Start and go through the results by submission.
 
-   <figure>
-     <img src="/screenshots/reporter-setup.webp" alt="TeleTraff report log screen with target selection, report category and accounts" width="1264" height="1080" loading="lazy" />
-     <figcaption>Settings: the report target, the category and the accounts submitting it.</figcaption>
-   </figure>
+## Module interface
 
-2. **Choose an appropriate category.**
+![Telegram Reporter in TeleTraff: target source, target type, complaint reasons and number of submissions](https://teletraff.com/modules/shots/en/reporter-setup.webp)
 
-   The category should reflect the actual violation. A mismatch between category and substance
-   lowers the chance the submission is considered on its merits.
+## Limits and platform rules
 
-3. **Check the launch plan.**
-
-4. **Run it and save the results for review.**
-
-</Steps>
-
-## What the module does not do
-
-- **It does not delete channels or accounts.** Telegram makes that decision, and the panel does not
-  influence it.
-- **It does not guarantee an outcome.** A submitted report is a submission, not a result.
-- **It does not bypass platform limits.**
-
-A result in the log means “the report was submitted”, not “the target was blocked”.
+- The module does not delete channels or accounts. The decision about the target itself is Telegram's, not the panel's.
+- File complaints only about real violations, and the category must match the substance. False complaints break Telegram's rules and harm your own accounts.
+- In a number of jurisdictions a knowingly false report has legal consequences.
+- Volume on its own adds no result.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| A category that does not match the substance | the submission is not considered on its merits |
-| Mass reports against legitimate resources | your accounts suffer, the target stays put |
-| Expecting a block as the run's result | the log records the submission, not the platform's decision |
+| The report is not reviewed on the merits | the category does not match the substance of the violation |
+| The target stayed in place | the log records the submission, not the platform's decision |
+| All complaints under one reason | turn on several reasons and “Shuffle” if they really fit |
 
-## Limits, user consent and platform rules
+## Questions and answers
 
-This is the one module in the panel where abuse causes direct harm to third parties.
+**What can I report in Telegram through TeleTraff?**
+A channel or chat, a user and a specific message. For one target the type is chosen separately, and for a dataset the accounts go through all targets in a row.
 
-- Submit reports only when there are genuine grounds.
-- False reports violate Telegram's rules and can result in restrictions on your own accounts.
-- In a number of jurisdictions a knowingly false report aimed at damaging someone's business
-  carries legal consequences.
-- Responsibility for the content of a report lies with the operator.
+**Can I pick several reasons at once?**
+Yes. Tick the ones you need, and “Shuffle” will alternate them between submissions.
 
-See [Responsible use](/en/responsible-use/).
+**What does the per-account limit do?**
+It divides the total number of complaints among accounts so the load spreads more evenly and one account does not file everything in a row.
 
-## FAQ
+**What happens to the target after a complaint?**
+The module files the complaint and shows what Telegram answered for each submission. The decision about the target is Telegram's.
 
-**Will a report lead to a block?**
-Telegram decides. The panel records the fact of the submission, not its outcome.
+## How much the Reporter costs in TeleTraff
 
-**Can I report several targets at once?**
-Yes, working from a dataset of targets is supported.
+The Reporter comes with any paid plan. Per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The number of complaints does not affect the price. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
 
-**How many accounts should be involved?**
-As many as correspond to the real number of people who have grounds to report. Volume on its own
-adds nothing to the result.
+## Related modules
 
-## Related guides
+- [Parsers](/en/modules/parsers/)
+- [Account manager](/en/modules/account-manager/)
+- [Job automation on a schedule](/en/modules/automation/)
 
-- [Responsible use](/en/responsible-use/) — the boundaries for this module
-- [How to manage Telegram accounts in TeleTraff?](/en/modules/account-manager/)
-- [Security](/en/security/)
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official section page: [Telegram report log](https://teletraff.com/en/modules/reporter)
+Official module page: [teletraff.com/en/modules/reporter](https://teletraff.com/en/modules/reporter)

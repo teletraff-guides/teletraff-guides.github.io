@@ -1,104 +1,112 @@
 ---
-title: 'TeleTraff: How to manage Telegram accounts in TeleTraff?'
-description: The TeleTraff account manager — importing accounts, reading statuses, filtering a selection for a job and running batch actions.
-lastUpdated: 2026-08-01
+title: 'Telegram account manager: tdata and session import, statuses and bulk actions in TeleTraff (2026)'
+description: 'Telegram account manager 2026: tdata and session import, statuses, checker, spamblock removal and bulk actions in TeleTraff. 3 days free.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-The account manager is the inventory of your whole fleet: which accounts exist, what state they are
-in, which proxy each one has and who is currently busy with a job. Preparation for any launch
-starts here.
+The account manager is the workspace for all your Telegram accounts in TeleTraff. You import tdata, sessions or an archive, see the live status of each account, open a card with the profile, proxy and two-factor, and apply an action to hundreds of accounts in one move. Every other module takes its accounts from here.
 
-The section overview lives on the
-[account manager page](https://teletraff.com/en/modules/account-manager).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you can do here
+- Module page: [teletraff.com/en/modules/account-manager](https://teletraff.com/en/modules/account-manager)
+- What it is and how it works: [tdata import](https://teletraff.com/en/features/tdata-import) · [account checker](https://teletraff.com/en/telegram-account-checker)
 
-<Steps>
+## What you get
 
-1. **Import accounts.**
+- Import in three ways: a Telegram Desktop folder (tdata), session file pairs (`.session` together with `.json`, the panel pairs them itself even under different names) and ZIP or RAR archives. The proxy is assigned and checked already at the import step.
+- Seven counter tiles on top: “Active”, “In progress”, “Warmup”, “Quarantine”, “Spam block”, “Frozen”, “Invalid”. They are both a summary and a filter.
+- The account card: the profile goes to Telegram with one button, you see two-factor, the proxy with ping and country, the number of accounts on the same network, tags and the pool.
+- Bulk actions: proxies and pools, profile generation, roles, two-factor, reauth, quarantine, “Remove spamblock”, joining channels, building folders, export.
+- The checker: polls the selected accounts and refreshes status, restrictions, FloodWait, freeze and authorization.
+- Filtering, sorting and paging are computed on the server, so the list stays accurate even with many accounts.
 
-   Accounts are added to the panel and land in the shared inventory.
+## Module at a glance
 
-   <figure>
-     <img src="/screenshots/account-manager-table.webp" alt="TeleTraff account manager table with statuses, proxies, pools and the current module" width="1264" height="1080" loading="lazy" />
-     <figcaption>Account inventory: status, bound proxy, pool and the current occupation of each account.</figcaption>
-   </figure>
-
-2. **Read each account's status.**
-
-   The panel shows the **observed** state, not the desired one. If an account has been restricted,
-   it will show here, and no job setting will change that.
-
-3. **Filter a selection for the job.**
-
-   Filters by state, pool, premium status and occupation let you quickly assemble a group of
-   accounts fit for a specific launch.
-
-4. **Run batch actions** on the selected accounts without opening each one.
-
-</Steps>
-
-## Account occupation
-
-One account cannot run two conflicting jobs at once. If an account is busy with
-[warmup](/en/modules/account-warmup/), it cannot be put on a working module — the occupation column
-shows this before you build a selection.
-
-<Aside type="tip" title="Working with a fleet">
-Keep the fleet split: one part works while the other warms up. That way you never hit the situation
-where every account is busy with preparation exactly when you need a launch.
-</Aside>
-
-## Preparing a new account
-
-<Steps>
-
-1. Import the account.
-2. [Assign a proxy](/en/modules/proxy-center/) immediately — before the first action in Telegram.
-3. Fill in the profile: name, avatar, bio. The panel does not do this for you.
-4. Run [warmup](/en/modules/account-warmup/) matched to the account's age.
-5. Only then put it on working modules.
-
-</Steps>
-
-## Common mistakes
-
-| Mistake | What happens |
+| Parameter | Value |
 | --- | --- |
-| The account went to work before a proxy was bound | it cannot be fixed retroactively |
-| An empty profile | the account looks uninhabited to the platform and to people |
-| A selection that ignores occupation | some accounts will not be picked up by the job |
-| Expecting the panel to “fix” a restricted account | the status reflects the platform's decision |
+| Import | tdata, `.session` + `.json`, ZIP/RAR; a four-step wizard: upload, preview, profile, result |
+| Single adding | by phone number or by QR code, a proxy is required |
+| Statuses | Active, In progress, Warmup, Quarantine, FloodWait, Temporary/Permanent spam block, Geo spam block, Frozen, Banned, Session is not valid, No proxy, Proxy is down, Not checked, Disabled |
+| Search | by name, phone, Telegram name, tag |
+| Filters | pool (including “No pool”), Premium, tag |
+| Account role | decides which modules take the account into work; “Reserve” is taken nowhere, an account with no role is available everywhere |
+| Export | JSON or CSV; sessions in session+json or tdata format |
+| Reauth | the panel signs in with a new session and logs out of the old one, about 10–15 minutes |
+
+## How to start working with accounts in three steps
+
+1. Import accounts: a Telegram Desktop folder, session files or an archive.
+2. Filter by status, pool and tags and sort out the problem ones.
+3. Select the ones you need and apply a bulk action or open the card.
+
+## Module interface
+
+![Telegram account manager in TeleTraff: account list with counter tiles, import buttons and statuses](https://teletraff.com/modules/shots/en/account-manager-table.webp)
+
+![Telegram account manager in TeleTraff: bulk actions panel over the selected accounts](https://teletraff.com/modules/shots/en/account-manager-bulk.webp)
+
+![Telegram account manager in TeleTraff: account card with profile, proxy, two-factor and tags](https://teletraff.com/modules/shots/en/account-manager-drawer.webp)
+
+![Telegram account manager in TeleTraff: accounts with temporary spam block and geo spam block statuses](https://teletraff.com/modules/shots/en/account-manager-spamblock.webp)
+
+![Telegram account manager in TeleTraff: account check result with the “Remove spamblock” button and CSV export](https://teletraff.com/modules/shots/en/account-check-results.webp)
+
+![Telegram account manager in TeleTraff: the “Folders” window, building Telegram folders of channels on accounts](https://teletraff.com/modules/shots/en/account-folders.webp)
 
 ## Limits and platform rules
 
-The panel shows account state but does not control Telegram's decisions. A restriction imposed by
-the platform is not lifted by job settings. See [Security](/en/security/).
+- An account without a working proxy is not taken into work. The proxy is checked at the import step.
+- The status is refreshed by a check. If a restriction appeared after the last check, select the account and press “Check”.
+- “Remove spamblock” works for a temporary spamblock and a geo spamblock.
+- The folder manager controls the panel's record, not the folder in Telegram itself: a folder deleted in the panel stays on the account.
+- Reauth with the checkbox closes all other logins. That is useful for bought accounts, but it takes about 10–15 minutes.
 
-## FAQ
+## Common mistakes
 
-**What does an account status mean?**
-The observed state on Telegram's side, not the desired one. The panel does not pass an account off
-as healthy if the platform thinks otherwise.
+| Situation | What happens |
+| --- | --- |
+| The panel shows an account as working, but it is in a spamblock | a restriction appeared after the last check, press “Check” |
+| A folder was deleted in the manager but stayed on the account | the panel cannot delete a folder in Telegram for the account |
+| An account imported without a proxy | it will not go to work until a working proxy is assigned |
 
-**Why can't an account be selected for a job?**
-Usually it is busy with another job or has no proxy.
+## Questions and answers
 
-**Can accounts work without a proxy?**
-No. Without a proxy an account will not run.
+**In what form should I import Telegram accounts?**
+Three ways: a Telegram Desktop folder (tdata), a pair of `.session` and `.json` files, or a ZIP or RAR archive. The panel recognizes the format itself.
 
-**Does the panel fill in the account profile?**
-No. The name, avatar and bio are yours to fill in.
+**Why does an account need a proxy already at import?**
+The account must reach Telegram through a stable address from the first action, otherwise a restriction is easy to get. So the proxy is assigned and checked at the import step.
 
-## Related guides
+**What does reauth do?**
+The panel signs in with a new session, checks it, switches to it and logs out of the old one. With the checkbox, the old session first closes all other logins, so on a bought account the seller's sessions get closed. It takes about 10–15 minutes.
 
-- [How to set up proxies for Telegram accounts?](/en/modules/proxy-center/) — the mandatory next step
-- [How to build an account pool?](/en/modules/account-pools/) — when one selection is needed regularly
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/)
-- [Getting started](/en/getting-started/)
+**What is an account role?**
+A hint for the panel on what the account is meant for. Modules take the accounts that fit by role. “Reserve” is taken nowhere, and an account with no role is available everywhere.
+
+**How do I remove a spamblock?**
+For a temporary spamblock and a geo spamblock there is the bulk action “Remove spamblock”. What a spamblock is and how it passes is in the [Telegram limits](https://teletraff.com/en/telegram-limits).
+
+## How much the account manager costs in TeleTraff
+
+The account manager comes with every plan, including the free 3-day trial. Account import is unlimited. Paid plans per 30 days differ in the number of accounts working at the same time in each module: up to 10 accounts $29, up to 50 accounts $59, up to 150 accounts $99. Accounts and proxies are not included. You can upload your own or buy them in the panel's marketplace. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [Proxy center](/en/modules/proxy-center/)
+- [Account pools](/en/modules/account-pools/)
+- [Account warm-up](/en/modules/account-warmup/)
+- [Inviter](/en/modules/inviting/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official section page: [Account manager](https://teletraff.com/en/modules/account-manager)
+Official module page: [teletraff.com/en/modules/account-manager](https://teletraff.com/en/modules/account-manager)

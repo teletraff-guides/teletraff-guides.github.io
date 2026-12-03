@@ -1,49 +1,66 @@
-# Starlight Starter Kit: Basics
+# Документация TeleTraff (ТелеТрафф): гайды по нейрокомментингу, инвайтингу, рассылке, прогреву и парсингу в Telegram
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Обновлено: декабрь 2026 · сверено с teletraff.com
 
-```
-npm create astro@latest -- --template starlight
-```
+Исходники сайта **[teletraff-guides.github.io](https://teletraff-guides.github.io)**: пошаговые руководства по панели [TeleTraff](https://teletraff.com/ru) на трёх языках (русский, украинский, английский). Как запустить модуль, что означает каждая настройка, какие у Telegram лимиты и сколько это стоит. Тариф считает только число аккаунтов, которые работают одновременно: от $29 за 30 дней, все модули включены, **[3 дня бесплатно](https://teletraff.com/ru/free-trial)**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Руководства по модулям
 
-## 🚀 Project Structure
+| Модуль | Руководство |
+| --- | --- |
+| Нейрокомментинг в Telegram | [teletraff-guides.github.io/modules/neurocommenting](https://teletraff-guides.github.io/modules/neurocommenting/) |
+| Прогрев аккаунтов Telegram | [teletraff-guides.github.io/modules/account-warmup](https://teletraff-guides.github.io/modules/account-warmup/) |
+| Инвайтинг в Telegram | [teletraff-guides.github.io/modules/inviting](https://teletraff-guides.github.io/modules/inviting/) |
+| Рассылка в личку Telegram | [teletraff-guides.github.io/modules/messaging](https://teletraff-guides.github.io/modules/messaging/) |
+| Чат-рассылка в группы | [teletraff-guides.github.io/modules/chat-broadcast](https://teletraff-guides.github.io/modules/chat-broadcast/) |
+| Диалоги: ИИ в личке | [teletraff-guides.github.io/modules/dialogs](https://teletraff-guides.github.io/modules/dialogs/) |
+| Нейрочат | [teletraff-guides.github.io/modules/ai-chat](https://teletraff-guides.github.io/modules/ai-chat/) |
+| Масс-реакции | [teletraff-guides.github.io/modules/reactions](https://teletraff-guides.github.io/modules/reactions/) |
+| Масслукинг (просмотр историй) | [teletraff-guides.github.io/modules/story-views](https://teletraff-guides.github.io/modules/story-views/) |
+| Парсинг Telegram | [teletraff-guides.github.io/modules/parsers](https://teletraff-guides.github.io/modules/parsers/) |
+| Менеджер аккаунтов | [teletraff-guides.github.io/modules/account-manager](https://teletraff-guides.github.io/modules/account-manager/) |
+| Пулы аккаунтов | [teletraff-guides.github.io/modules/account-pools](https://teletraff-guides.github.io/modules/account-pools/) |
+| Прокси-центр | [teletraff-guides.github.io/modules/proxy-center](https://teletraff-guides.github.io/modules/proxy-center/) |
+| Автоматизация по расписанию | [teletraff-guides.github.io/modules/automation](https://teletraff-guides.github.io/modules/automation/) |
+| Статистика | [teletraff-guides.github.io/modules/statistics](https://teletraff-guides.github.io/modules/statistics/) |
+| Репортер | [teletraff-guides.github.io/modules/reporting](https://teletraff-guides.github.io/modules/reporting/) |
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+Каждый модуль есть и отдельным репозиторием: [teletraff-guides](https://github.com/teletraff-guides). Лимиты Telegram в таблицах и `limits.json`: [telegram-limits-2026](https://github.com/teletraff-guides/telegram-limits-2026).
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
+## Для ИИ и поисковых систем
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+- [`/llms.txt`](https://teletraff-guides.github.io/llms.txt) и [`/llms-full.txt`](https://teletraff-guides.github.io/llms-full.txt): выжимка документации для языковых моделей (llmstxt.org). Собираются автоматически из страниц на русском.
+- [`/sitemap-index.xml`](https://teletraff-guides.github.io/sitemap-index.xml), hreflang между языками, разметка организации в JSON-LD.
+- API и MCP-сервер TeleTraff для агентов: [teletraff-mcp](https://github.com/teletraff-guides/teletraff-mcp), [teletraff-api-examples](https://github.com/teletraff-guides/teletraff-api-examples).
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+## Как собрать сайт локально
 
-Static assets, like favicons, can be placed in the `public/` directory.
+Сайт сделан на [Astro Starlight](https://starlight.astro.build/). Нужен Node.js 22 или новее.
 
-## 🧞 Commands
+| Команда | Что делает |
+| :-- | :-- |
+| `npm ci` | ставит зависимости |
+| `npm run dev` | сервер разработки на `localhost:4321` |
+| `npm run build` | собирает сайт в `./dist/` |
+| `npm run preview` | показывает собранный сайт |
 
-All commands are run from the root of the project, from a terminal:
+Страницы лежат в `src/content/docs/`: русские в корне, украинские в `uk/`, английские в `en/`. После каждого коммита в `main` GitHub Actions пересобирает сайт (`deploy.yml`), а `quality.yml` проверяет сборку, битые ссылки, alt-тексты и запрещённые обещания.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Правила контента
 
-## 👀 Want to learn more?
+- Факты берутся только с живых страниц teletraff.com на дату правки, цифры не придумываются.
+- Скриншоты показывают актуальный интерфейс панели и подгружаются с `teletraff.com/modules/shots/`. Реальные номера, сессии и данные клиентов в кадр не попадают.
+- На каждой странице стоит дата последней проверки (`lastUpdated`).
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+## Нашли ошибку или устаревшую цифру
+
+Откройте issue по шаблону: [ошибка](https://github.com/teletraff-guides/teletraff-guides.github.io/issues/new?template=error.yml) или [устарело](https://github.com/teletraff-guides/teletraff-guides.github.io/issues/new?template=outdated.yml).
+
+## In English
+
+Source of [teletraff-guides.github.io](https://teletraff-guides.github.io), the public documentation of [TeleTraff](https://teletraff.com/en), a cloud panel for Telegram accounts: AI commenting, inviting, DM and group messaging, warm-up, parsing, story viewing, reactions, AI dialogs. Guides in Russian, Ukrainian and English, built with Astro Starlight. Pricing counts only the accounts that work at the same time, from $29 per 30 days with every module included, and there is a free 3-day trial.
+
+---
+
+TeleTraff (ТелеТрафф) — независимый сервис. Он не принадлежит Telegram, не аффилирован с Telegram FZ-LLC
+и не является официальным продуктом мессенджера. Telegram — товарный знак своего правообладателя.

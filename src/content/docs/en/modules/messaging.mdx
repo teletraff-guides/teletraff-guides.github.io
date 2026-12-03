@@ -1,148 +1,122 @@
 ---
-title: 'TeleTraff: How to run messaging in Telegram?'
-description: Running messaging in TeleTraff — choosing a source of recipients, message variants and personalisation, media, auto-reply and delivery statuses.
-lastUpdated: 2026-08-01
+title: 'Telegram DM mailing: A/B variants, limits and pricing in TeleTraff (2026)'
+description: 'Telegram DM mailing 2026: A/B variants of the first message, an “already contacted” memory, limits and pricing in TeleTraff. 3 days free.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-Messaging sends a prepared message to a chosen source of recipients from your accounts. The text
-can be written as several variants, personalised with recipient data and accompanied by media.
+DM mailing in TeleTraff writes to people from your accounts and shows what came of it for each person: delivered, replied, closed their DMs, or why not. You can test the first message: up to five variants, and the results show on real numbers which one works. Before the start the panel checks the list and shows the conversation the way the recipient will see it.
 
-The module overview lives on the [messaging page](https://teletraff.com/en/modules/mailing).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need before launch
+- Module page: [teletraff.com/en/modules/mailing](https://teletraff.com/en/modules/mailing)
+- What it is and what it costs: [teletraff.com/en/telegram-mailing](https://teletraff.com/en/telegram-mailing)
 
-- **Accounts with proxies**, preferably [warmed up](/en/modules/account-warmup/) — messaging loads
-  an account harder than most modules.
-- **A permitted source of recipients**: a collected dataset, contacts, open dialogues of the
-  selected accounts, or available chats.
-- **Prepared text** — ideally in several variants.
-- **A clear reason why these people expect to hear from you.** This is not a formality, see
-  [responsible use](/en/responsible-use/).
+## What you get
 
-## How to launch
+- Up to five variants of the first message (A, B, C and on). Each recipient gets one, and the results hold a table by variant with a “better” mark.
+- A recipient list from anywhere: @username by hand, a chat link, a file, a ready base from the parser, or the address books of the accounts themselves. Chat members can be collected right at launch, with filters: no bots or deleted accounts, only with a photo, only with an @username, only Premium, only recently active.
+- An “already contacted” memory across all campaigns of the workspace: a person you have already introduced yourself to will not get the same message a second time.
+- A blacklist that fills itself: blocked the account, closed their DMs, filed a report. Usernames that do not exist are dropped before the start and do not burn limits.
+- Three scenario modes: just write, wait for a reply and continue with prepared steps, hand over to Dialogs where AI runs the conversation.
+- Not just text: photo, video, GIF, sticker, file, audio, album, voice note and round video. Spintax `{a|b}` and variables with the name, @username or phone.
 
-<Steps>
+## Module at a glance
 
-1. **Select accounts and the source of recipients.**
+| Parameter | Value |
+| --- | --- |
+| First-message variants | up to 5, each with its own text or AI; if AI is unavailable, the fallback text from variant A goes out |
+| Scenario modes | “Just write”, “Wait for a reply”, “Hand over to Dialogs” |
+| Ceilings | per run, per account, per hour and per day from an account; the count survives a panel restart |
+| Pause between messages | presets “Fast” 20–24 s, “Balanced” 45–56 s, “Careful” 90–113 s, or your own pause |
+| Night pause | on the account's own clock, conversations already started continue |
+| When to stop | a deadline, errors in a row, an @SpamBot check, “End the conversation once the link goes” |
+| Launch | right away or on a schedule at a chosen date and time |
+| Results | a status and a reason for each recipient, CSV export; Telegram does not give reads and clicks, the panel marks them “unavailable” |
 
-   The source can be a dataset from [parsers](/en/modules/parsers/), contacts, open dialogues
-   of the selected accounts, or available chats. The exact recipient list is resolved right before
-   sending, so the final count may differ from the dataset size.
+## How to run a Telegram mailing in three steps
 
-   <figure>
-     <img src="/screenshots/mailing-setup.webp" alt="TeleTraff messaging setup screen with recipients, message variants, media and limits" width="1264" height="1080" loading="lazy" />
-     <figcaption>Messaging settings: recipient source, message variants, attachments and the per-account limit.</figcaption>
-   </figure>
+1. Choose the sender accounts and build the recipient list.
+2. Assemble the scenario: steps, first-message variants, task settings and protection.
+3. Start and go through the replies in the results or right in Dialogs.
 
-2. **Prepare the message variants.**
+Task settings read as one phrase, for example “writing to 500 of 1,240, at most 40 a day per account”. The “How the recipient sees it” preview shows the message bubbles, pauses and replies before launch. The check button recounts the list: duplicates are written to once, broken lines are dropped with an explanation.
 
-   There can be several. For each recipient **one** variant is chosen, then their data is inserted.
+## Module interface
 
-   <Aside type="tip" title="Why several variants">
-   Identical text going out from every account is the clearest sign of a bulk send — both to the
-   recipient and to anti-spam. Several variants solve that more cheaply than any technical trick.
-   </Aside>
+![Telegram DM mailing in TeleTraff: step-by-step scenario builder and the “How the recipient sees it” preview](https://teletraff.com/modules/shots/en/mailing-builder.webp)
 
-3. **Set up personalisation and the link.**
+![Telegram DM mailing in TeleTraff: first-message variants A, B, C with text or AI](https://teletraff.com/modules/shots/en/mailing-variants.webp)
 
-   Recipient data is inserted into the text. The link is a separate field and goes into the message
-   by substitution.
+![Telegram DM mailing in TeleTraff: run results, variant comparison and the status of each recipient](https://teletraff.com/modules/shots/en/mailing-results.webp)
 
-   **AI text rewriting** is available: the model rewrites a variant while preserving names,
-   personal data and the link.
+## Limits and platform rules
 
-4. **Attach media if needed.**
-
-   Photos and video, audio files, documents and recorded voice messages are supported.
-
-5. **Set limits and check the plan.**
-
-   “Messages per account” sets the load on a single session. The panel builds a pre-launch plan
-   showing how many recipients fall to each account.
-
-6. **Decide whether you need auto-reply.**
-
-   The “reply to an incoming message” toggle lets the account continue a dialogue it started, after
-   a confirmed send. The reply text is set in advance.
-
-7. **Start the job and review delivery statuses.**
-
-</Steps>
-
-## A safe test run
-
-<Steps>
-
-1. Take **one warmed-up account** and a dataset of **a few of your own contacts** who know
-   about it in advance.
-2. Prepare two text variants and enable personalisation.
-3. Send, then check: data substitution worked, the link is in place, each person got a different variant.
-4. Look at the delivery statuses — you will see the result format before a real campaign.
-
-</Steps>
-
-## Why a message may not arrive
-
-- The recipient has closed direct messages from people they do not know.
-- The account hit its session limit or is waiting out a pause between sends.
-- Telegram asked to wait (FloodWait) — the thread pauses.
-- The recipient appeared in the dataset twice — no repeat send is performed.
-- The account received a restriction and stopped in this job.
-
-Status details are covered in [troubleshooting](/en/troubleshooting/).
+- The panel does not show reads and clicks: Telegram does not give out that data.
+- A regular account cannot attach a button to a message, only bots can. So the platform bot publishes a post with the button in your public channel, and the account forwards it to the recipient. The person sees the “Forwarded from…” header and a working button.
+- If AI could not write a variant, the recipient gets the fallback text from variant A, and in the statistics it counts as variant A, not as AI.
+- People the mailing did not reach by the deadline get an “expired” mark, and no messages go to them. You can pick them up in the next run.
+- The same text to many people in a row and a link in the very first message lead to reports and a spamblock fastest. Write to people for whom your message is really on topic.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| One text variant for the whole dataset | obvious to recipients and to anti-spam |
-| Messaging from accounts that were not warmed up | restrictions arrive fastest |
-| The whole volume on one account | the load is not spread across the fleet |
-| A link in the very first message to a stranger | the most common trigger for complaints |
+| One text variant for the whole base | no data on which text works, and a higher chance of reports |
+| Fresh accounts on mailing | Telegram restricts them first, [warm them up](/en/modules/account-warmup/) first |
+| A recipient “did not receive” | closed their DMs, blocked the account, or charges for messages from strangers: the reason is stated in the results |
+| Sending stopped | see [Telegram limits](https://teletraff.com/en/telegram-limits) and the breakdown on the [DM mailing](https://teletraff.com/en/telegram-mailing) page |
 
-## Limits, user consent and platform rules
+## Questions and answers
 
-Messaging is the most sensitive module in the panel because it writes to people directly.
+**How is spintax different from variants?**
+Spintax `{a|b}` swaps words inside a single message. It is light uniqueness with no statistics. Variants are up to five different first messages, and the panel counts delivery for each one separately.
 
-- Write to those who expect to hear from you: customers, subscribers, members of your community.
-- **Presence in a collected dataset is not consent** to receive messages.
-- Leave a clear way to opt out, and honour it.
-- Data-protection and marketing law applies regardless of what the panel can technically do.
-- Telegram's rules take precedence over job settings; bulk sending to strangers leads to complaints
-  and account restrictions.
+**How does the “already contacted” memory work?**
+The panel keeps a shared journal: to whom, from which account and when messages went out, across all campaigns of the workspace. Turn the switch on and everyone you have already introduced yourself to is dropped before the start. The memory can be narrowed to the current campaign.
 
-See [Responsible use](/en/responsible-use/).
+**Can I avoid writing to people at night?**
+Yes, turn on the “Night pause” in the “Protection” block and set the window, for example 23:00 to 08:00. The window is counted on the account's own clock. During that time the account does not start new conversations, and ones already started continue.
 
-## FAQ
+**Why does a message with a button arrive as “forwarded from a channel”?**
+Only a bot can attach a button to a message. The platform bot publishes a post with the button in your public channel, and the account forwards it to the recipient.
 
-**Can different people get different text?**
-Yes. There can be several variants, and one is chosen per recipient.
+**What happens if AI cannot write a variant?**
+The recipient gets the fallback text from variant A. In the statistics such a send counts as variant A.
 
-**What does AI rewriting do?**
-It rewrites your variant while preserving names, personal data and the link.
+**How do I build a base for mailing?**
+Paste @usernames by hand, give a chat link, upload a file, or take a ready base from the [parser](/en/modules/parsers/).
 
-**Is the link preserved after rewriting?**
-Yes, the link and personal data are preserved.
+**How do I choose a program for mailing messages in Telegram?**
+Check that the service can: test several variants of the first message, remember whom you already wrote to, keep a blacklist (blocked, closed DMs, reported), set per-hour and per-day ceilings for an account, respect a night pause and show the result for each person. In TeleTraff that is up to five variants with a “better” table, memory across all campaigns, a blacklist, ceilings and pause presets, and a result with a reason for each recipient. It is a cloud panel, so there is no program to install on your computer.
 
-**Can I attach a voice message?**
-Yes, it can be recorded in the panel, and ready audio files can be attached too.
+**How many messages a day can a warmed-up Telegram account send?**
+Telegram does not publish an official number. The niche working estimate: 25–50 DMs to strangers a day for a warmed-up account and 5–10 for a new one (younger than 30 days). Replies to incoming messages do not spend the limit. More: [Telegram limits in tables](https://github.com/teletraff-guides/telegram-limits-2026).
 
-**What is auto-reply?**
-After a confirmed send the account can answer an incoming message with pre-set text, so the
-dialogue does not break off.
+**How do I run a Telegram mailing without getting a spamblock?**
+The main causes of a spamblock: recipient reports, the same text to many people in a row, a link in the first message, many actions without warm-up and an unsuitable proxy. So warm up the accounts, write to people for whom the message is on topic, vary the text (variants and spintax) and keep the pauses. The full list of causes: [teletraff.com/en/telegram-limits](https://teletraff.com/en/telegram-limits).
 
-**Why does the recipient count differ from the dataset size?**
-The list is resolved before sending: duplicates and unreachable recipients are filtered out.
+## How much DM mailing costs in TeleTraff
 
-## Related guides
+The module has no separate price. It comes with any paid plan. You pay for the number of accounts working at the same time, per 30 days: up to 10 accounts $29, up to 50 accounts $59, up to 150 accounts $99. The number of messages and recipients does not affect the price. For example, a month of mailing with 10 accounts costs $29, that is $2.90 per account. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
 
-- [How to run a Telegram parser?](/en/modules/parsers/) — where to get a recipient dataset
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/) — preparing accounts
-- [How to run AI chat in Telegram?](/en/modules/ai-chat/) — when you need a dialogue, not one message
+## Related modules
+
+- [Parsers](/en/modules/parsers/)
+- [Account warm-up](/en/modules/account-warmup/)
+- [Dialogs](/en/modules/dialogs/)
+- [Neurochat](/en/modules/ai-chat/)
+- [Chat broadcast](/en/modules/chat-broadcast/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
 - [Responsible use](/en/responsible-use/)
 
 ---
 
-Official module page: [Telegram messaging](https://teletraff.com/en/modules/mailing)
+Official module page: [teletraff.com/en/modules/mailing](https://teletraff.com/en/modules/mailing)

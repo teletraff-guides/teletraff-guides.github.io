@@ -1,188 +1,130 @@
 ---
-title: 'TeleTraff: How to run inviting in Telegram?'
-description: Running the inviter in TeleTraff — account permission checks, two limits and the real volume of a job, pace, FloodWait handling and how to read results.
-lastUpdated: 2026-08-01
+title: 'Telegram inviting: inviter, limits, chat passport and pricing in TeleTraff (2026)'
+description: 'Telegram inviting 2026: the TeleTraff inviter with a chat passport, base memory, channel network, limits and PeerFlood protection. 3 days free.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-The inviter invites people from a collected dataset into your channel or group. Before launch
-the panel checks whether each selected account can actually invite into that target.
+The TeleTraff inviter adds people from your base to a chat, a channel, or a network of channels that the accounts create themselves. Before launch the panel checks the chat and shows its passport: age, number of members, taken admin seats, whether it shows up in search. You set every number: how many invites per account per run, how many per day and when to stop. The panel remembers who was already invited and who closed invitations in their privacy settings, and does not touch them a second time.
 
-The module overview lives on the [inviter page](https://teletraff.com/en/modules/inviter).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need before launch
+- Module page: [teletraff.com/en/modules/inviter](https://teletraff.com/en/modules/inviter)
+- What it is and what it costs: [teletraff.com/en/telegram-inviting](https://teletraff.com/en/telegram-inviting) · [what is inviting](https://teletraff.com/en/answers/what-is-inviting)
 
-- **Accounts with proxies.** Without a proxy an account will not run.
-- **A dataset of people, not channels.** The inviter invites people — results of
-  [parsing](/en/modules/parsers/) members or commenters will do.
-- **A target your accounts can already invite into.** The panel does not grant or revoke admin
-  rights — you do that inside Telegram.
-- **Readiness for the fact that some people will not join** for reasons outside the panel's
-  control — their privacy settings, for example.
+## What you get
 
-## How to launch
+- Two methods: direct invite and invite via admin promotion. Accounts get admin rights from your bot or main account only while they work, and then the panel takes them back.
+- Base memory. The panel crosses out people who are already in the chat, who were invited before and who closed invitations, before it even contacts Telegram. Attempts are not wasted.
+- A channel network for large bases. Telegram lets only the first 200 subscribers into a channel by adding. So the accounts create channels from your template and fill each one up to 200.
+- PeerFlood protection: a 12-hour rest by default, auto-stop by the number of restricted accounts, a night pause, batch processing.
+- An honest result: only a person Telegram confirmed in the chat on a re-check counts as invited.
 
-<Steps>
+## Module at a glance
 
-1. **Select the dataset, accounts and target.**
-
-   The target can be an existing channel or group — the panel will check your accounts' access.
-   Alternatively you can create a new channel: the panel creates a real one with one of your
-   accounts and only uses it after a confirmed result. The target can be changed right up to
-   launch; after a change the permission check runs again.
-
-   <figure>
-     <img src="/screenshots/inviter-setup.webp" alt="TeleTraff inviter setup screen with accounts, a dataset of users, the target channel and two limits" width="1264" height="1080" loading="lazy" />
-     <figcaption>Settings: inviter accounts, the user dataset, the target channel, two limits and thread distribution.</figcaption>
-   </figure>
-
-2. **Wait for the permission check.**
-
-   The check runs on **every** selected account, not a sample. Until at least one account is
-   confirmed, the launch button stays disabled — so the job never starts on accounts whose rights
-   are unknown.
-
-   The check runs in batches, so a large selection takes longer. There is no cap on the number
-   of accounts: you wait longer, but the selection is not trimmed.
-
-3. **Set the two limits — and see what they actually produce.**
-
-   “Total invitations” is the ceiling for the whole job. “Maximum per account” is the ceiling for
-   one account. Whichever runs out first is the one that applies.
-
-   <Aside type="caution" title="The real volume">
-   The actual number of actions equals the **smaller** of the two: the total limit, and
-   “maximum per account × number of accounts”.
-
-   If the total limit is generous but the per-account one is modest, the plan will come out
-   noticeably below the total. The panel shows the actual figure in the thread distribution block
-   before the start.
-   </Aside>
-
-4. **Set the pace and the FloodWait policy.**
-
-   Three pause presets between invites — fast, balanced and cautious; the panel shows the range
-   in seconds next to each. Any custom value switches the mode to “Custom”. The pause always
-   carries a spread: consecutive actions never repeat the same interval.
-
-   <figure>
-     <img src="/screenshots/inviter-protection.webp" alt="Inviter pace settings with pause presets, a custom value and the FloodWait policy" width="1264" height="1080" loading="lazy" />
-     <figcaption>Pace: pause presets, a custom value with spread, the FloodWait policy and a per-account time estimate.</figcaption>
-   </figure>
-
-   If Telegram returns a FloodWait, there are two responses: **wait and continue** or **stop this
-   account** for the current job. The other accounts keep working. An “extra pause” adds your own
-   minutes on top of the delay Telegram named.
-
-5. **Start it and watch the threads.**
-
-   <figure>
-     <img src="/screenshots/inviter-threads.webp" alt="Inviter runs tab with one line per account, counters and an event log" width="1264" height="1080" loading="lazy" />
-     <figcaption>Runs: a separate line per account, counters and an event log by account and target.</figcaption>
-   </figure>
-
-</Steps>
-
-## Batch processing
-
-Batch processing splits an account's work into parts: it sends a set number of invitations, then
-pauses for a number of hours and continues. This helps when the dataset is large and you want
-to stretch it over a day or more.
-
-The pause is visible in the log as “the account reached its batch size and will continue after
-the configured pause”, so silence in a thread never has to be guessed at.
-
-## How to read the results
-
-<figure>
-  <img src="/screenshots/inviter-results.webp" alt="Inviter results tab broken down by successes, skips, blocks and errors" width="1264" height="1080" loading="lazy" />
-  <figcaption>Results: finished jobs broken down into successes, skips, blocks, deferred and errors.</figcaption>
-</figure>
-
-| Status | What it means |
+| Parameter | Value |
 | --- | --- |
-| Success | the person was added and Telegram confirmed it. This also covers people already in the channel |
-| Skipped | it never got as far as sending: a duplicate in the dataset, an exhausted limit or a stopped account |
-| Blocked | protection stopped the action before contacting Telegram |
-| Deferred | Telegram limited the attempt and the target was not closed in this run |
-| Errors | Telegram refused, or membership was not confirmed after the request |
+| Where to invite | your own chat or channel, or a channel network created by the accounts |
+| Methods | direct invite (the usual advice is 5–10 a day per account), via admin promotion (up to 15 a day) |
+| Total limit | from 1 to 1000 invites per run |
+| Per day per account | you set it, the panel ceiling is 500 |
+| Speed and pause | “Fast” 30–60 s, “Balanced” 75–150 s, “Careful” 150–300 s |
+| Night pause | from 01:00 to 07:00 on the account's clock |
+| Rest after PeerFlood | on by default, 12 hours |
+| Channel network | up to 200 people per channel and up to 200 channels per account |
+| Base | members or commenters from parsing, or your own list of usernames in TXT |
 
-Deferred targets are what give a job the “Partial” status, even when there are few errors.
+## How to start inviting
 
-## Why a person may not have joined
+1. Choose the inviting accounts and the user base.
+2. Enter the chat and press “Check”. The panel fills in the passport and tells you whether rights are needed and who will grant them.
+3. Choose the method, set the volume and pace, and start.
 
-- **Their privacy settings forbid being added to groups and channels.** This is the most common
-  reason and it cannot be bypassed.
-- They are already in the channel — the panel checks before sending, so no limit is spent.
-- Telegram accepted the request but membership was not confirmed on re-check — this is recorded
-  separately and never passed off as success.
-- The account hit a FloodWait or an anti-spam warning and stopped in this job.
-- The target appeared in the dataset twice — a repeat invitation is not sent.
+What to look at in the chat passport: the type and public address, the number of members and the share of the chat you will add per day (the usual advice is no more than 5–20% of the chat a day), the age (the usual advice is chats at least a month old), taken seats out of 50 admin seats, whether members can add people, and whether search finds the chat from an account that is not in it. “Not found” means a shadow ban is possible.
 
-## A safe test run
+## Module interface
 
-<Steps>
+![Telegram inviter in TeleTraff: settings with accounts, base, chat passport and the choice of who grants rights](https://teletraff.com/modules/shots/en/inviter-setup.webp)
 
-1. Take **two warmed-up accounts** and **a channel of your own** where they can invite.
-2. Build a dataset of **10–15 people** and choose the cautious pace preset.
-3. Run it and wait for completion.
-4. Open the results: the share of closed profiles shows the real quality of that dataset source.
+![Telegram inviter in TeleTraff: the bot that grants rights and the check before saving](https://teletraff.com/modules/shots/en/inviter-bot.webp)
 
-</Steps>
+![Telegram inviter in TeleTraff: the “Work pace” window with speeds, the pause between invites and the night pause](https://teletraff.com/modules/shots/en/inviter-protection.webp)
+
+![Telegram inviter in TeleTraff: base memory, who we skip and how many can be invited](https://teletraff.com/modules/shots/en/inviter-memory.webp)
+
+![Telegram inviter in TeleTraff: channel network with a template and a channel preview](https://teletraff.com/modules/shots/en/inviter-network.webp)
+
+![Telegram inviter in TeleTraff: runs tab with the state of the accounts](https://teletraff.com/modules/shots/en/inviter-threads.webp)
+
+![Telegram inviter in TeleTraff: run summary with completed, failed and skipped](https://teletraff.com/modules/shots/en/inviter-results.webp)
+
+![Telegram inviter in TeleTraff: run card with the number of completed, failed and skipped targets and the reasons](https://teletraff.com/modules/shots/en/inviter-results-run.webp)
+
+## Limits and platform rules
+
+- A fresh account burns first on inviting. You need warmed-up, rested accounts with proxies.
+- No method gets around a person's “closed invitations” setting, admin promotion included. The panel remembers such people and spends no more attempts on them.
+- A chat has 50 admin seats, and before launch the panel checks whether enough are free. Over time Telegram restricts bots that promote and demote admins in bulk, and may restrict the account the bot was created from. Create the bot from a separate account and keep a spare one.
+- After PeerFlood an account stays out of inviting for as many hours as you set. @SpamBot often does not see this kind of PeerFlood, so checking the account does not lift the rest.
+- If the daily ceiling runs out before the list does, the plan tells you before launch. The targets are not lost, the next run picks them up.
+- Invite into chats where a new member will not bother anyone.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| Launching on accounts that were not warmed up or rested | fresh sessions get restricted fastest |
-| Checking permissions on one account and launching on ten | only the confirmed ones will work |
-| Setting the total limit by eye, ignoring the per-account one | the plan comes out far smaller than expected |
-| Judging a dataset by one run | the share of closed profiles differs several-fold between sources |
+| Launch on fresh accounts | they get restricted first, [warm them up](/en/modules/account-warmup/) first |
+| The base holds channels, not people | the inviter needs a base of users: members or commenters from [parsing](/en/modules/parsers/) or your own TXT |
+| A young, empty chat | the older the chat and the more real people in it, the calmer Telegram is about new members |
+| Expecting auto-stop to trigger on FloodWait | it will not: FloodWait is a pause, auto-stop counts only PeerFlood and a lost session |
 
-## Limits, user consent and platform rules
+## Questions and answers
 
-An invitation adds a person to a community without their explicit request, so boundaries matter:
+**How many invites a day should one Telegram account make?**
+You set the number, from 1 to 500 a day. The usual advice is 5–10 with a direct invite and up to 15 via admin promotion. An account with no invite history is usually started at 3 a day, adding 2 a week.
 
-- Invite people to whom your channel is genuinely relevant. Presence in a collected dataset
-  **is not consent** to being added.
-- A user's privacy settings are their decision, and the panel does not work around them.
-- Telegram's rules take precedence over job settings; mass invitations can lead to account
-  restrictions.
-- You are responsible for the content of the channel you invite people into.
+**Do I need a bot if the chat is mine?**
+If the chat lets members add people and direct invite is chosen, no. The panel will say “No rights needed”. A bot or main account is needed for invites via admin promotion and for chats where only admins can add people.
 
-See [Responsible use](/en/responsible-use/).
+**What about people who closed invitations?**
+It is the person's own setting, and no method gets around it. The panel remembers such people and spends no attempts on them in any of your chats. The “Forget refusals” button resets this memory.
 
-## FAQ
+**Why can I add no more than 200 people to a channel?**
+That is how Telegram works: only the first 200 subscribers get into a channel by being added. For a large base there is the “Channel network”.
 
-**Why is the launch button disabled?**
-Usually the permission check has not covered every selected account yet. The hint under the button
-names what is missing.
+**Can I continue a stopped run?**
+Yes. Open the run on the “Results” tab and press “Retry”. Only the people the run did not reach will be invited. Those already in the chat or who closed invitations are skipped.
 
-**Is a limit spent on people already in the channel?**
-No. The panel checks membership before contacting Telegram, and such a person counts as a success
-without an invitation being sent.
+**How do I choose software or a cloud service for Telegram inviting?**
+Look at five things. Does the service check the chat before launch (age, members, whether it shows up in search)? Does it remember who was already invited and who closed invitations? Does it let you set ceilings per account and per day? What does it do after PeerFlood (rest, auto-stop)? How does it count the result? In TeleTraff that is the chat passport, base memory, ceilings up to 500 a day per account, a 12-hour rest by default, and a result where “invited” means confirmed by Telegram on a re-check. It is a cloud panel, so there is no program to install on your computer.
 
-**What happens to the targets of an account that hit a FloodWait?**
-Those it did not reach are handed to another free account.
+**How many accounts do I need for 500 Telegram invites?**
+A simple calculation using the working estimates from [Telegram limits](https://teletraff.com/en/telegram-limits): a warmed-up account invites 5–10 people a day directly. So 500 invites in one day is 50–100 accounts, and over 10 days 5–10 are enough. New accounts have a lower limit, 2–3 a day. This is not Telegram data but niche practice, so keep a reserve.
 
-**Can I invite people into someone else's channel?**
-No. The selected accounts must already have the right to invite into that target.
+**Why do chats get restricted or banned during inviting?**
+Most often the chat is too young, empty, or too large a share of members was added in a day. The chat passport in the panel shows this before launch: the usual advice is chats at least a month old and no more than 5–20% of the chat a day. If the passport says “Not found” in Telegram search, a shadow ban is possible.
 
-**What pace is safe?**
-There is no single threshold. Start with the cautious preset on a small volume and watch how
-Telegram responds.
+## How much inviting costs in TeleTraff
 
-**Can I stop one account without touching the others?**
-Yes. Pause and stop apply to an individual line.
+The module has no separate price. The inviter comes with any paid plan. Per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. For example: a month of inviting with 100 accounts on the Team plan costs $99, that is $0.99 per account, and a full year upfront is $990. The number of invites and of people in the base does not affect the price. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
 
-## Related guides
+## Related modules
 
-- [How to run a Telegram parser?](/en/modules/parsers/) — where to get a dataset of people
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/) — preparing accounts
-- [How to build an account pool?](/en/modules/account-pools/) — reusing the same selection
-- [Troubleshooting](/en/troubleshooting/) — FloodWait and the “Partial” status
+- [Parsers](/en/modules/parsers/)
+- [Account warm-up](/en/modules/account-warmup/)
+- [Account manager](/en/modules/account-manager/)
+- [Proxy center](/en/modules/proxy-center/)
+- [Account pools](/en/modules/account-pools/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official module page: [Telegram inviter](https://teletraff.com/en/modules/inviter)
+Official module page: [teletraff.com/en/modules/inviter](https://teletraff.com/en/modules/inviter)

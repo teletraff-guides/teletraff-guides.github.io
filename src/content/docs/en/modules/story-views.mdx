@@ -1,137 +1,111 @@
 ---
-title: 'TeleTraff: How to run mass story views in Telegram?'
-description: Running story views in TeleTraff — two viewing cycles, view depth, limits, reactions to stories and why targets get skipped.
-lastUpdated: 2026-08-01
+title: 'Telegram masslooking: mass story views, limits and pricing in TeleTraff (2026)'
+description: 'Telegram masslooking 2026: mass story views in TeleTraff, view depth, limits, story reactions and pricing. 3 days free.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-Accounts view the stories of people from a chosen dataset. You can either walk through what is
-published right now, or keep targets under observation and pick up new stories as they appear.
+A cold DM almost always reads as spam. A story view works quieter: the person opens the viewer list, sees your name there and decides for themselves whether to open the profile. Masslooking in TeleTraff scales exactly that touch across your base. Accounts watch people's stories, and the author gets a named notification about the view.
 
-The module overview lives on the [story views page](https://teletraff.com/en/modules/masslook).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need before launch
+- Module page: [teletraff.com/en/modules/masslook](https://teletraff.com/en/modules/masslook)
+- What it is and what it costs: [teletraff.com/en/masslooking](https://teletraff.com/en/masslooking)
 
-- **Accounts with proxies.**
-- **A dataset of targets** — the people whose stories you will view. See [parsers](/en/modules/parsers/).
+## What you get
 
-## How to launch
+- Two cycles: “Already published” (a single pass over what is live right now) and “Watch for new stories” (the module keeps the targets under watch and picks up a story soon after it goes live, so you land among the first in the viewer list).
+- View depth from 0 to 30 seconds per story. A few seconds look like a person who really watched.
+- Optional story reactions: a heart and an emoji set, each with its own probability and a per-account limit.
+- Viewing history: people who really had stories, with the number of stories, reactions, visits and the date of the last view. There is a search and a CSV export.
+- A log for every target: viewed, skipped, with a reaction or without, and the reason for a skip.
 
-<Steps>
+## Module at a glance
 
-1. **Choose the viewing cycle.**
-
-   | Cycle | What it does |
-   | --- | --- |
-   | Already published | a single pass over what exists now, then the run ends |
-   | Watch for new | targets stay under observation for a set window, stories are picked up as they appear |
-
-   <figure>
-     <img src="/screenshots/masslook-setup.webp" alt="TeleTraff story views setup screen with viewing cycle, limits and view depth" width="1264" height="1080" loading="lazy" />
-     <figcaption>Settings: viewing cycle, limits, view depth and reactions to stories.</figcaption>
-   </figure>
-
-2. **Set limits and depth.**
-
-   - **Stories per account** — how many views one account makes.
-   - **Total limit** — the ceiling for the whole run.
-   - **View depth** — seconds spent on a single story.
-
-   In watch mode an **observation window** and a **check interval** are added — the pause between
-   passes over the target list when no new stories were found.
-
-3. **Decide whether you need reactions.**
-
-   A separate toggle: without it the account simply views. The emoji set and the reaction
-   probability are yours to choose.
-
-4. **Start it and check the result.**
-
-   <figure>
-     <img src="/screenshots/masslook-threads.webp" alt="Story views runs tab showing how many stories each account viewed and an event log" width="1264" height="1080" loading="lazy" />
-     <figcaption>Runs: how many stories each account viewed and the event log.</figcaption>
-   </figure>
-
-</Steps>
-
-## Why view depth matters
-
-Depth is how many seconds an account keeps a story open.
-
-<Aside type="caution" title="Zero seconds looks mechanical">
-Zero means instant skipping: technically the view is counted, but it looks like a bot running down
-a list. A few seconds per story give the picture of an ordinary person who actually watched.
-
-The cost is time: with a large dataset and a depth of several seconds the run stretches out,
-and that is normal.
-</Aside>
-
-## Reactions to stories
-
-- A reaction is more visible than a view — the author gets a separate notification.
-- A small probability works better: reacting to every story looks mechanical.
-- A view is already a touch on its own; a reaction amplifies it.
-
-## A safe test run
-
-<Steps>
-
-1. Take **two accounts** and a dataset of **10 targets** who definitely have stories.
-2. Mode — “already published”, depth — 3 seconds, reactions off.
-3. Run it and read the log: the skip reasons will show the quality of the dataset.
-
-</Steps>
-
-## Why a target may have been skipped
-
-- The user has no active stories.
-- The story is unavailable to this account due to privacy settings.
-- The per-account or total run limit was reached.
-- Telegram asked to wait (FloodWait) — the thread pauses.
-
-## Common mistakes
-
-| Mistake | What happens |
+| Parameter | Value |
 | --- | --- |
-| Zero view depth for speed | the view looks mechanical |
-| The whole total limit on one account | the load is not spread |
-| A short observation window with rare stories | there will be nothing to watch |
-| Reactions on one hundred per cent of stories | the clearest sign of automation |
+| Viewing cycles | “Already published”, “Watch for new stories” |
+| Stories per account | from 1 to 500 |
+| Total limit | up to 5000 per run, works as a ceiling |
+| View depth | from 0 to 30 seconds per story |
+| Watch window (watch mode) | up to 48 hours, check interval from 1 to 30 seconds |
+| Story reactions | the “Heart ❤ on stories” and “Story reactions” switches, probability 5–100% in steps of 5 |
+| Target dataset | a saved dataset of users, best of all from the parser with the “Premium only” filter |
+| Needed before launch | viewer accounts with a finished profile (name, avatar, a description with a link or an obvious next step), proxies |
+
+## How to start masslooking in three steps
+
+1. Choose the viewer accounts and the target dataset. Until both are chosen, the start button is disabled.
+2. Set the viewing cycle, the limits and the depth.
+3. Start and go through the log by target.
+
+The main thing in this module: the result comes not from the view itself but from the profile the person opens next. An empty profile with no avatar and no description makes the whole run pointless.
+
+Run time: a dataset of 500 targets at five seconds per story stretches to about 40 minutes even before counting pauses.
+
+## Module interface
+
+![Telegram masslooking in TeleTraff: setup screen, viewing cycle, limits and view depth](https://teletraff.com/modules/shots/en/masslook-setup.webp)
+
+![Telegram masslooking in TeleTraff: story reactions, heart, emoji set and probability](https://teletraff.com/modules/shots/en/masslook-reactions.webp)
+
+![Telegram masslooking in TeleTraff: runs tab with a lane per account and a log by target](https://teletraff.com/modules/shots/en/masslook-threads.webp)
 
 ## Limits and platform rules
 
-Viewing stories is a visible action: the author sees who watched. A reaction amplifies that further.
-Work with datasets where your interest is appropriate, and bear in mind that Telegram's rules take
-precedence over job settings. See [Responsible use](/en/responsible-use/).
+- “No stories” is the most common reason for a skip: a minority of users post stories. A pile of “no stories” is not a breakdown, it is a property of the base.
+- If the person has stories closed in their privacy settings, the view will not go through.
+- Zero depth for the sake of speed is the most visible sign of automation in this module.
+- A reaction is loud: it reaches the author as a separate notification and raises the risk of a report. On a cold base start without it.
+- If Telegram demands a pause (FloodWait), the account pauses and the target is deferred.
 
-## FAQ
+## Common mistakes
 
-**How many stories can one run view?**
-Both limits — per account and total — are set with sliders, and the panel shows the ceiling next
-to them. The defaults sit well below it, and pushing them to the maximum is not advisable.
+| Situation | What happens |
+| --- | --- |
+| An empty profile on the viewer accounts | the view worked, the person has nowhere to go |
+| Depth 0 | an instant swipe gives away a machine |
+| The whole total limit on one account | instead of spreading it across several |
+| A short watch window against rare stories | there is nothing to view, the run ends empty |
+| Reactions on all stories from day one | reads as a machine; keep the probability around 10–20% |
+
+## Questions and answers
+
+**How many Telegram stories can one run view?**
+Up to 500 per account and up to 5000 for the whole run. Both limits are configurable, and the defaults sit well below the ceiling.
 
 **What view depth should I set?**
-A few seconds per story. Zero looks mechanical; too much depth stretches the run without
-noticeable benefit.
+A few seconds per story. Zero looks mechanical, and too much depth stretches the run for no gain.
 
-**What does the check interval mean?**
-The pause between passes over the target list in watch mode. If no new stories were found, the
-module waits out this interval and goes round again. A story that appears is handled immediately.
+**Why are many targets skipped with the reason “no stories”?**
+A minority publish stories. Build the base with the parser using the “Premium only” filter: such accounts have stories noticeably more often, and the share of successful views goes up.
 
-**How does “already published” differ from “watch for new”?**
-The first is a single pass over what exists now. The second keeps targets under observation for
-a set window.
+**How is “Already published” different from “Watch for new stories”?**
+The first mode is a single pass, after which the run ends. The second keeps the targets under watch for a set window and catches stories as they appear.
 
-**Are reactions to stories necessary?**
-Not at all. If you enable them, keep the probability low.
+**Do I need story reactions?**
+Not necessarily. A view is already a touch, and a reaction amplifies it. If you turn it on, keep the probability around 10–20%.
 
-## Related guides
+## How much masslooking costs in TeleTraff
 
-- [How to run mass reactions in Telegram?](/en/modules/reactions/) — the neighbouring module
-- [How to run a Telegram parser?](/en/modules/parsers/) — where to collect the target dataset
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/)
+The module has no separate price. It comes with any paid plan. Per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The number of viewed stories does not affect the price. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [Parsers](/en/modules/parsers/)
+- [Mass reactions](/en/modules/reactions/)
+- [Account manager](/en/modules/account-manager/)
+- [Proxy center](/en/modules/proxy-center/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official module page: [Mass story views](https://teletraff.com/en/modules/masslook)
+Official module page: [teletraff.com/en/modules/masslook](https://teletraff.com/en/modules/masslook)

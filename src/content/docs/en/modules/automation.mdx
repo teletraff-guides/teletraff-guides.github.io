@@ -1,95 +1,100 @@
 ---
-title: 'TeleTraff: How to set up automation in TeleTraff?'
-description: Automation in TeleTraff — choosing a supported task, launch conditions and schedule, checking the configuration and reading the run log.
-lastUpdated: 2026-08-01
+title: 'Telegram job automation on a schedule: run modules without you in TeleTraff (2026)'
+description: 'Telegram job automation on a schedule 2026: launch mailing, warm-up, the inviter and other TeleTraff modules on their own, with a preview and a log.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-Automation saves a launch scenario and repeats it on a schedule or on a condition, so you watch
-a log instead of starting the job by hand every time.
+Set up mailing or warm-up once, pick a time, and the panel starts them itself: every day, on weekdays or by your own rule. Job automation in TeleTraff launches ready modules on a schedule, and one schedule can start several modules at once. On the right you see a live preview of the upcoming runs, and afterwards a log: what fired, what was skipped and why.
 
-The section overview lives on the [automation page](https://teletraff.com/en/modules/automation).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need beforehand
+- Module page: [teletraff.com/en/modules/automation](https://teletraff.com/en/modules/automation)
+- What it is and how it works: [teletraff.com/en/telegram-automation](https://teletraff.com/en/telegram-automation)
 
-- **A task you have already run manually** and whose result you understand.
-- **Free accounts at the moment it fires.** A schedule does not create accounts — if the fleet
-  is busy at that hour, the run will not happen.
+## What you get
 
-<Aside type="caution" title="By hand first">
-Automation repeats a scenario, it does not check whether the scenario makes sense. A run that did
-not work manually will keep not working on a schedule — only now regularly and without your
-attention.
-</Aside>
+- A schedule for almost all work modules: mailing, chat broadcast, the inviter, masslooking, reactions, the reporter, AI commenting, Neurochat, warm-up and parsers. Dialogs are not supported: it is live conversation, and you do not run it by an alarm clock.
+- Several modules in one schedule. They start independently and in parallel, each with its own settings.
+- Flexible time: once or repeat (every day, on weekdays, on chosen days of the week, monthly, or on an interval in hours, days or weeks), a start date, a time, a time zone and an end condition.
+- A current membership. You can pin a list of accounts and targets, or take “the pool's membership at launch time” or “the current filter result”, and then each run pulls in fresh accounts.
+- No stacking: if the previous run is still going, the new one is marked skipped, and the running modules calmly continue.
+- “Run history”: on schedule, manual or a retry, how it ended and what got in the way.
 
-## How to set it up
+## Module at a glance
 
-<Steps>
-
-1. **Choose a supported task and its parameters.**
-
-   <figure>
-     <img src="/screenshots/automation-wizard.webp" alt="TeleTraff automation wizard with task selection, trigger conditions and schedule" width="1264" height="1080" loading="lazy" />
-     <figcaption>Automation wizard: choosing the task, trigger conditions and schedule.</figcaption>
-   </figure>
-
-2. **Set the conditions and the schedule.**
-
-3. **Check the configuration** before enabling the scenario.
-
-4. **Enable it and watch the run log.**
-
-   Every firing appears as a separate entry — with its result, not just the fact that it started.
-
-</Steps>
-
-## What is worth automating
-
-| Scenario | Why it fits |
+| Parameter | Value |
 | --- | --- |
-| Regular [warmup](/en/modules/account-warmup/) of the reserve | preparation needs no involvement from you |
-| Periodic [dataset collection](/en/modules/parsers/) | the audience refreshes without a manual start |
-| Watching for new posts | this needs a continuous rather than one-off mode |
+| What can be scheduled | mailing, chat broadcast, the inviter, masslooking, reactions, the reporter, AI commenting, Neurochat, warm-up, parsers |
+| Not supported | Dialogs |
+| Time rule | once or repeat: day, weekdays, days of the week, month, interval |
+| End | do not end, until a date or after a set number of runs |
+| Missed time | skip the run or execute one missed run within a set window |
+| Run membership | a fixed list, the pool's membership at launch time or the current filter result |
+| Notifications | about problems on by default, about successful runs optional |
+| Control | pause, manual run, duplicate, archive (stops runs, history is kept) |
 
-One-off campaigns where you check the result by hand are usually not worth automating: the saving
-does not offset the risk of repeating a mistake many times over.
+## How to put Telegram jobs on a schedule in three steps
 
-## Common mistakes
+1. Create a schedule and add ready modules.
+2. Set the time rule, the date, the time and the time zone.
+3. Check the preview of upcoming runs and activate.
 
-| Mistake | What happens |
-| --- | --- |
-| Automating an unverified scenario | the mistake repeats regularly and unobserved |
-| A schedule that ignores fleet occupation | the run does not happen, the accounts are busy |
-| Firing too often | the load on accounts grows faster than the result |
-| Enable and forget | the log exists precisely so that someone looks at it |
+## Module interface
+
+![TeleTraff job automation: schedule editor with modules on the left, the recurrence rule and upcoming runs on the right](https://teletraff.com/modules/shots/en/automation-wizard.webp)
 
 ## Limits and platform rules
 
-Regularity makes automation more visible to the platform than a one-off run: identical actions at
-the same time form a recognisable pattern. Telegram's rules apply exactly as they do to a manual
-launch. See [Security](/en/security/).
+- A schedule does not replace module setup: the modules you have already configured and saved are the ones that run.
+- If a run lacks accounts (busy with another run, the plan's limit on simultaneous accounts is exhausted, the module's settings are no longer ready), the reason is visible in “Run history”.
+- A scheduled run is bound by the plan's limit on simultaneously working accounts, just like a manual one.
 
-## FAQ
+## Common mistakes
 
-**Which tasks can be scheduled?**
-The panel shows the supported tasks during selection. The list depends on the module.
+| Situation | What happens |
+| --- | --- |
+| The previous run is still going | the new one is marked skipped, one run does not stack on another |
+| The pinned list of accounts is outdated | take “the pool's membership at launch time”, then current ones are pulled in |
+| Dialogs in a schedule | not supported, it is not a time-based job |
 
-**What if the accounts are busy when it fires?**
-The run does not happen — a schedule does not free accounts. This is visible in the log.
+## Questions and answers
 
-**Can a scenario be disabled without deleting it?**
-Yes, a scenario is enabled and disabled separately from its configuration.
+**Which modules can be put on a schedule?**
+Almost all work ones: mailing, chat broadcast, the inviter, masslooking, reactions, the reporter, AI commenting, Neurochat, warm-up and parsers. Dialogs are not supported.
 
-**Where can I see what happened?**
-In the run log: every firing is recorded with its result.
+**Can one schedule launch several modules?**
+Yes. They start independently and in parallel, each with its own settings.
 
-## Related guides
+**Will a schedule take new accounts, not the ones from when it was created?**
+Yes, if you choose “the pool's membership at launch time” or “the current filter result”. If you pin a list, the membership does not change.
 
-- [How to read job and account statistics?](/en/modules/statistics/) — assessing results over time
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/) — a frequent scheduling candidate
-- [Troubleshooting](/en/troubleshooting/)
+**What happens if the previous run has not finished?**
+The new scheduled run is marked skipped, and the running modules continue undisturbed.
+
+**How do I stop a schedule?**
+Pause it, and future runs stop. To remove it completely, use the archive: it stops runs but keeps the history.
+
+## How much automation costs in TeleTraff
+
+Automation comes with every plan, including the free 3-day trial. Paid plans per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The number of schedules and runs does not affect the price. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [DM mailing](/en/modules/messaging/)
+- [Account warm-up](/en/modules/account-warmup/)
+- [Account pools](/en/modules/account-pools/)
+- [Statistics](/en/modules/statistics/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official section page: [Task automation](https://teletraff.com/en/modules/automation)
+Official module page: [teletraff.com/en/modules/automation](https://teletraff.com/en/modules/automation)

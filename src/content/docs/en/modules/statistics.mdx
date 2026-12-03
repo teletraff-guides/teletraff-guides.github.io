@@ -1,78 +1,95 @@
 ---
-title: 'TeleTraff: How to read job and account statistics?'
-description: The TeleTraff statistics section — choosing a period, checking the data source and freshness, and moving on to a specific job.
-lastUpdated: 2026-08-01
+title: 'Telegram account and traffic statistics: what your accounts really did in TeleTraff (2026)'
+description: 'Telegram account and traffic statistics 2026: summary, account survival, action log and traffic by module in TeleTraff. CSV and JSON export.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-Statistics show aggregates over jobs, accounts and proxies. The important part is not the numbers
-themselves but understanding where they come from and as of when they are current.
+“My statistics” in TeleTraff answers one question: what your accounts actually did. Five tabs: a summary for the period, runs, account survival, the action log and traffic by module. If the data did not refresh, the panel says so above the numbers and does not pass old data off as fresh.
 
-The section overview lives on the [statistics page](https://teletraff.com/en/modules/statistics).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## How to read it
+- Module page: [teletraff.com/en/modules/statistics](https://teletraff.com/en/modules/statistics)
 
-<Steps>
+## What you get
 
-1. **Choose a period and a section.**
+- “Summary”: total traffic, traffic per account, active modules, the “Needs attention” block and the “Modules in period” table with runs, actions, successes and the main failure reason.
+- “Runs”: all jobs with outcomes and filters by module and status.
+- “Accounts”: survival (the share of live accounts out of all; lost ones are a spamblock, freeze, ban, disable and an invalid session), age in the panel, survival by country, the contribution of each account.
+- “Action log”: the most detailed section, per module, with filters by status, account, pool, funnel and dataset and an export to CSV and JSON.
+- “Traffic”: how many people the modules brought, by day and by module, a comparison of funnels.
+- One period for the whole page: today, 7 days, 30 days, all time or your own range.
+- “Source quality” and “Where we get blocked”: account-chat pairs where Telegram refused, which can be sent to the shared blacklist.
 
-   <figure>
-     <img src="/screenshots/statistics.webp" alt="TeleTraff statistics section with aggregates over jobs, accounts and proxies and their data source" width="1264" height="1080" loading="lazy" />
-     <figcaption>Statistics: aggregates over jobs, accounts and proxies with their source and freshness.</figcaption>
-   </figure>
+## Module at a glance
 
-2. **Check the source and freshness.**
-
-   Three things matter for every widget: where the data comes from, which period it covers and when
-   it was updated. Without those, a number on its own means nothing.
-
-3. **Move to the job or the inventory** to break down a specific result.
-
-</Steps>
-
-## Missing data is data
-
-<Aside type="tip" title="Why an empty widget beats a pretty one">
-If there is no data for the period, the panel says so directly and **does not substitute demo
-numbers**. An empty widget means “nothing happened here”, not “everything is broken” — and those
-are fundamentally different conclusions for an operator.
-</Aside>
-
-## What to look at after a run
-
-| Question | Where the answer is |
+| Parameter | Value |
 | --- | --- |
-| How many targets were actually closed | job results, the status breakdown |
-| Why the volume is below plan | [troubleshooting](/en/troubleshooting/) — limits and skips |
-| Which accounts drop out most often | account statistics |
-| Whether a proxy is overloaded | proxy statistics |
+| Tabs | “Summary”, “Runs”, “Accounts”, “Action log”, “Traffic” |
+| Period | Today, 7 days, 30 days, All time, your own range |
+| What counts as traffic | people who came into funnels: subscribed, joined (mailing, masslooking, AI commenting, Neurochat, reactions) |
+| Inviter | zero in “Traffic”, it invites directly, and its work is seen in the log and in the inviter itself |
+| Export | CSV and JSON only from the “Action log”, for the filtered rows of the selected module |
+| When the data did not refresh | the panel shows the last confirmed version and a “Retry” button |
+
+## How to read the statistics in three steps
+
+1. Pick the period on top and the tab you need.
+2. Read the metrics. If the data did not refresh, the panel will show it.
+3. In the action log, filter by module and export to CSV or JSON.
+
+## Module interface
+
+![My statistics in TeleTraff: the “Traffic” tab with traffic by day and by module and the share of brought traffic](https://teletraff.com/modules/shots/en/statistics.webp)
+
+## Limits and platform rules
+
+- The “Traffic” tab counts people who came into funnels. The inviter does not fill it, because it invites directly.
+- If the server returned a total without a per-day breakdown, the panel says so: “Daily breakdown unavailable”.
+- The other tabs have no export, they hold aggregates.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| Comparing periods of different length | the growth or decline picture comes out false |
-| Judging a campaign by one run | success rates differ several-fold between dataset sources |
-| Ignoring the freshness timestamp | conclusions are drawn from data that has not updated yet |
+| The inviter has zero traffic | that is as it should be, look at the “Action log” |
+| The numbers do not refresh | “The last confirmed version is shown”, press “Retry” |
+| Looking for an export on the “Summary” tab | export exists only in the “Action log” |
 
-## FAQ
+## Questions and answers
 
-**Why is a widget empty?**
-There is no data for the chosen period. The panel does not replace missing data with demo numbers.
+**Why does the inviter show zero traffic in statistics?**
+The “Traffic” tab counts people who came into funnels. The inviter invites directly, bypassing a funnel. Its real work is visible in the “Action log” and on the inviter's own page.
 
-**Why do the numbers differ from what I see in the job?**
-Check the period and the widget's freshness: aggregates do not update instantly.
+**Can I export statistics to a file?**
+Yes, on the “Action log” tab: the CSV and JSON buttons export the filtered rows of the selected module.
 
-**Can I go from statistics to a specific job?**
-Yes, the section links through to the related job or inventory.
+**What does “The last confirmed version is shown” mean?**
+The panel could not get fresh data and shows the last data it received. The numbers are real, as of the last successful update.
 
-## Related guides
+**What does account survival show?**
+The share of live accounts out of all. Lost ones are those that went to a spamblock, freeze, ban, disable, or got the “Session is not valid” status.
 
-- [Troubleshooting](/en/troubleshooting/) — how to analyse a gap between plan and result
-- [How to set up automation in TeleTraff?](/en/modules/automation/) — the log of recurring runs
-- [How to manage Telegram accounts in TeleTraff?](/en/modules/account-manager/)
+## How much statistics costs in TeleTraff
+
+Statistics comes with every plan, including the free 3-day trial. Paid plans per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [Account manager](/en/modules/account-manager/)
+- [AI commenting](/en/modules/neurocommenting/)
+- [DM mailing](/en/modules/messaging/)
+- [Inviter](/en/modules/inviting/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official section page: [TeleTraff statistics](https://teletraff.com/en/modules/statistics)
+Official module page: [teletraff.com/en/modules/statistics](https://teletraff.com/en/modules/statistics)

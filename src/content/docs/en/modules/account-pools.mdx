@@ -1,87 +1,92 @@
 ---
-title: 'TeleTraff: How to build an account pool?'
-description: Account pools in TeleTraff — saving a group of accounts, why it matters and how to reuse the same selection across jobs.
-lastUpdated: 2026-08-01
+title: 'Telegram account pools: groups with proxies and auto-replacement in TeleTraff (2026)'
+description: 'Telegram account pools 2026: groups with proxies and auto-replacement of a failed proxy in TeleTraff, separate projects, quick selection at launch.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-A pool is a saved group of accounts you can select in a job as a whole, instead of rebuilding
-the selection every time.
+When you have dozens or hundreds of accounts, keeping them in one heap is awkward. A pool in TeleTraff gathers accounts into a group for a project, a client or a setup, pins proxies to the group and decides what to do if one of them fails. When you launch any module, the account picker has a “Pools” tab: one click selects all the ready accounts of a pool.
 
-The section overview lives on the [account pools page](https://teletraff.com/en/modules/account-pools).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## Why it matters
+- Module page: [teletraff.com/en/modules/account-pools](https://teletraff.com/en/modules/account-pools)
 
-With a small fleet a selection takes a minute to assemble by hand. With dozens of accounts, manual
-assembly becomes a source of mistakes: an account that is warming up ends up in a job, or one with
-a different proxy profile does.
+## What you get
 
-<Aside type="tip" title="The practical point">
-A pool fixes the **composition**, not just convenience. “Commenters”, “inviters”, “reserve” are
-different groups with different histories and different risk. Mixing them in one job is rarely
-a good idea.
-</Aside>
+- Separate projects. One account belongs to exactly one pool, and one proxy to exactly one pool too: accounts of different projects do not reach the network through one address, which is an extra risk when bans come.
+- A proxy replacement policy. “Do not change automatically” (the panel shows the status and leaves jobs alone) or “Replace with a free proxy”: if a proxy fails, the panel substitutes a working one that has no accounts yet, from the same group first, and the job does not stall.
+- Flexibility: in “Accounts per proxy” you can allow up to 5, and the “Take the least loaded” tick picks the pool proxy with the fewest accounts.
+- A summary: how many pools, how many accounts are in pools and without one, how many are ready and with problems, how many proxies. Each pool has its own row: total, ready, working, warm-up, problems, proxies.
+- Quick group selection: a pool in the account picker selects all the ready ones with one click.
 
-## How to build one
+## Module at a glance
 
-<Steps>
-
-1. **Select accounts in the [account manager](/en/modules/account-manager/).**
-
-   Select by purpose: accounts for one type of task should have comparable preparation.
-
-2. **Save them as a pool** and give it a clear name.
-
-   <figure>
-     <img src="/screenshots/account-pools.webp" alt="TeleTraff account pools section with saved groups of accounts and their composition" width="1264" height="1080" loading="lazy" />
-     <figcaption>Account pools: saved groups and their composition for reuse in jobs.</figcaption>
-   </figure>
-
-3. **Select the pool when configuring a job** instead of picking accounts by hand.
-
-4. **Keep the composition current.** An account that has been restricted or sent to warmup should
-   leave the working pool — otherwise it will keep entering jobs and being filtered out at the start.
-
-</Steps>
-
-## How to split a fleet
-
-There is no universal scheme, but a working principle is to split by type of load:
-
-| Pool | What it does |
+| Parameter | Value |
 | --- | --- |
-| Commenters | [AI commenting](/en/modules/neurocommenting/), [AI chat](/en/modules/ai-chat/) |
-| Inviters | [inviting](/en/modules/inviting/) — accounts with rights in the target channels |
-| Senders | [messaging](/en/modules/messaging/) — the heaviest load |
-| Reserve | warms up and waits to replace accounts that drop out |
+| What is set on a pool | name, description, proxy policy |
+| Proxy policy | “Do not change automatically” or “Replace with a free proxy” |
+| Accounts per proxy on replacement | you can allow up to 5 |
+| Membership | one account in one pool, one proxy in one pool |
+| Proxy distribution | across the pool's accounts, round-robin |
+| Adding accounts | from the pool itself or with the “To pool” bulk action in the account manager |
+
+## How to create an account pool in three steps
+
+1. Create a pool: a name, a description and a proxy policy.
+2. Add accounts and assign the pool's proxies to them.
+3. Pick the pool in the account picker when launching modules.
+
+## Module interface
+
+![TeleTraff account pools: counter tiles on top and a list of pools with their accounts and proxies](https://teletraff.com/modules/shots/en/account-pools.webp)
+
+## Limits and platform rules
+
+- Picking a pool at launch is not a separate mode: the specific selected accounts go into the job, and the pool helps you select them with one click.
+- If you remove a proxy from a pool, the panel moves its accounts to other working proxies of the pool. If there are no other working proxies, it says so and changes nothing: add a proxy first.
+- When you move an account from another pool, the panel warns you and asks for confirmation.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| One pool for every task | loads of different types fall on the same accounts |
-| A restricted account left in a working pool | it enters jobs and is filtered out at the start |
-| A pool with no reserve | there is nobody to replace a lost account, and job volume falls |
+| Wanted one account in two pools | not possible, it belongs to exactly one |
+| Removed a proxy from a pool with no spare ones | the panel changes nothing and asks you to add a proxy |
+| Expected a launch “by pool” to go as a whole | the selected accounts go into the job, the pool only speeds up the selection |
 
-## FAQ
+## Questions and answers
 
-**Can an account belong to several pools?**
-A pool's composition is visible in the section, and one account may be needed by different
-scenarios. Just remember it runs one job at a time.
+**Can an account be in several pools at once?**
+No. If you add an account from another pool, the panel warns you and asks you to confirm the move.
 
-**What happens to a pool if an account gets restricted?**
-It stays in the composition but will not go into work. Composition is worth maintaining by hand.
+**Why attach a proxy to a pool?**
+So the accounts of one group reach the network through their own addresses and auto-replacement works: under the “Replace with a free proxy” policy a failed proxy is swapped for a free working one, and the job does not stop.
 
-**Does a pool replace filters in the account manager?**
-No. Filters are convenient for a one-off selection; a pool is for the one you need regularly.
+**What happens to the accounts if I remove a proxy from a pool?**
+The panel moves them to other working proxies of the pool. If there are none, it changes nothing and asks you to add one.
 
-## Related guides
+**What does “Replace with a free proxy” mean?**
+The panel itself takes a working proxy that has no accounts yet, from the same group first. If you allow up to 5 accounts per proxy, a less loaded one will also do. The alternative: “Do not change automatically”.
 
-- [How to manage Telegram accounts in TeleTraff?](/en/modules/account-manager/) — where accounts come from
-- [How to set up proxies for Telegram accounts?](/en/modules/proxy-center/)
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/) — preparing the reserve
+## How much pools cost in TeleTraff
+
+Pools come with every plan, including the free 3-day trial. Paid plans per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The number of pools does not affect the price. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [Account manager](/en/modules/account-manager/)
+- [Proxy center](/en/modules/proxy-center/)
+- [Job automation on a schedule](/en/modules/automation/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official section page: [Account pools](https://teletraff.com/en/modules/account-pools)
+Official module page: [teletraff.com/en/modules/account-pools](https://teletraff.com/en/modules/account-pools)

@@ -1,115 +1,104 @@
 ---
-title: 'TeleTraff: How to set up proxies for Telegram accounts?'
-description: Working with the TeleTraff proxy centre — importing proxies, binding one before the account's first action, watching state and replacing a failing proxy.
-lastUpdated: 2026-08-01
+title: 'Proxies for Telegram accounts: proxy center, checks and smart assignment in TeleTraff (2026)'
+description: 'Proxies for Telegram accounts 2026: the TeleTraff proxy center with a Telegram check, quarantine and smart assignment. HTTPS, SOCKS5, HTTP, MTProto.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-The proxy centre stores proxies, shows their observed state and lets you assign them to accounts.
-Without a proxy an account will not run in any module.
+A proxy is what an account reaches Telegram through, and whether Telegram trusts the account depends on it. So a proxy matters no less than the account itself. The TeleTraff proxy center is the store of all your proxies: you import them here, check them specifically for access to Telegram and hand them out to accounts from here. Only a proxy that passed the check can be assigned, so an account never goes online through an address nothing is known about.
 
-The section overview lives on the [proxy centre page](https://teletraff.com/en/modules/proxy-center).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## The one rule that matters
+- Module page: [teletraff.com/en/modules/proxy-center](https://teletraff.com/en/modules/proxy-center)
+- What it is and how it works: [SOCKS5 proxies for Telegram](https://teletraff.com/en/features/socks5-proxy-telegram)
 
-<Aside type="caution" title="A proxy is needed before the first action">
-Binding matters **before the account's first action in Telegram**, not after. An account that has
-already gone to Telegram directly and got a proxy afterwards is a different story for the platform,
-and that cannot be fixed retroactively.
-</Aside>
+## What you get
 
-## How to set it up
+- Import of four protocols: HTTPS, SOCKS5, HTTP and MTProto. Lines as `host:port`, `host:port:login:password` or with a scheme `https://login:password@host:port`. Lines without a scheme are imported as HTTPS.
+- A check right after import and a separate mark for whether Telegram specifically is reachable through the proxy, because plain internet and Telegram are not the same thing.
+- A quarantine for failed proxies: each one shows the reason, and once the cause is fixed, the proxy is returned for a re-check.
+- Three ways to assign: manually, in bulk and “Smart assignment”, which finds accounts without a proxy itself, spreads them over free working proxies and shows the coverage percentage.
+- Overloaded addresses are highlighted in the accounts column.
 
-<Steps>
+## Module at a glance
 
-1. **Import your proxies.**
-
-   Proxies are added as a list. The inventory shows the address, country and provider, along with
-   search and a country filter.
-
-   <figure>
-     <img src="/screenshots/proxy-center.webp" alt="TeleTraff proxy centre inventory with address, country, latency and bound accounts" width="1264" height="1080" loading="lazy" />
-     <figcaption>Proxy inventory: address, country, latency and how accounts are distributed across proxies.</figcaption>
-   </figure>
-
-2. **Assign proxies to accounts.**
-
-   Assignment works one by one or in bulk — selecting several proxies and adding accounts. The panel
-   shows how many accounts fall on a proxy: that figure, network pressure, is worth keeping
-   under control.
-
-3. **Watch the state.**
-
-   The panel shows the observed status and latency. A proxy with growing latency or frequent drops
-   is a candidate for replacement before it derails a job.
-
-4. **Replace failing proxies.**
-
-   You can swap an account's proxy for another from the inventory, optionally removing the old one.
-
-</Steps>
-
-## How many accounts per proxy
-
-There is no single correct number, but the principle is simple: the more accounts go through one
-address, the more tightly they are linked from the platform's point of view. Telegram's limits apply
-to account behaviour rather than to proxies — but a shared address makes a group of accounts
-visible as a group.
-
-The panel shows the distribution so that an imbalance is visible before a job starts.
-
-## A safe test run
-
-<Steps>
-
-1. Import **one proxy** and assign it to **one new account**.
-2. Run a short 30-minute [warmup](/en/modules/account-warmup/).
-3. Confirm the actions go through and the proxy latency is stable.
-4. Only then scale the pairing to the rest of the fleet.
-
-</Steps>
-
-## Common mistakes
-
-| Mistake | What happens |
+| Parameter | Value |
 | --- | --- |
-| The account reached Telegram before a proxy was bound | it cannot be fixed retroactively |
-| Too many accounts on one address | the group of accounts becomes visible as a group |
-| A dropping proxy left in place “for now” | it will derail a job at the worst moment |
-| Proxy country that does not match the account | one more reason for the platform to look closer |
+| Protocols | HTTPS, SOCKS5, HTTP, MTProto |
+| Import | a list in the field or a `.txt` file |
+| Statuses | “Working”, “Slow” (high latency), “Failed”, “Unchecked” |
+| Counter tiles | Total, Working, Slow, Failed, Unchecked; a click filters the table |
+| Table columns | address, protocol, country, provider, pool, status, latency in ms, Telegram mark, number of accounts |
+| Accounts per proxy limit | no hard one, proxies are handed out round-robin; the panel highlights overloaded ones |
+| Main rule | an account can only be assigned a proxy that passed the Telegram check |
+
+## How to set up proxies for Telegram in three steps
+
+1. Import proxies as a list or a file.
+2. Check them: only ones that pass the Telegram check can be assigned.
+3. Hand them out to accounts manually or with “Smart assignment”.
+
+## Module interface
+
+![TeleTraff proxy center: counter tiles and a proxy table with address, protocol, country, status and latency](https://teletraff.com/modules/shots/en/proxy-center.webp)
 
 ## Limits and platform rules
 
-A proxy is transport, not protection. It does not make automation permitted and does not override
-Telegram's rules: restriction decisions are made on account behaviour.
-See [Security](/en/security/).
+- The panel will not let you assign an unchecked or failed proxy.
+- The more accounts on one address, the higher the risk. Keep the load reasonable, the accounts column shows overload.
+- Proxies are not included in the plan: bring your own or take them from the panel's marketplace.
+- The proxy is applied before the account's first action in Telegram, so the account never shows up online from a “foreign” address.
 
-## FAQ
+## Common mistakes
 
-**Is a proxy mandatory for every account?**
-Yes. Without a proxy the account will not run.
+| Situation | What happens |
+| --- | --- |
+| A proxy will not assign | it is unchecked or the check failed, check it first |
+| Many accounts on one address | a higher risk of restrictions, the panel highlights such a proxy |
+| A proxy that works in the browser “does not work” in the panel | Telegram is not reachable through it, what you need is a Telegram check, not a plain internet one |
 
-**When should the proxy be bound?**
-Before the account's first action in Telegram.
+## Questions and answers
 
-**Can an account's proxy be changed?**
-Yes, it can be swapped for another from the inventory, optionally removing the old one.
+**Which proxy protocols does TeleTraff support?**
+HTTPS, SOCKS5, HTTP and MTProto. A line can be pasted as `host:port`, `host:port:login:password` or with a scheme.
 
-**How many accounts should share one proxy?**
-There is no universal number. The fewer, the less the accounts are linked to each other.
-The panel shows the distribution so imbalance is visible in advance.
+**Why will a proxy not assign to an account?**
+Only a proxy that passed the Telegram check can be assigned. Check it first.
 
-**What does latency show?**
-The observed response time. Growing latency is a signal to replace the proxy before a job starts.
+**What is proxy quarantine?**
+A separate list of failed proxies with a reason for each. Once the cause is fixed, a proxy is returned for a re-check.
 
-## Related guides
+**How many accounts should I put on one proxy?**
+There is no hard limit, proxies are handed out round-robin. The more accounts on one address, the higher the risk, so overloaded proxies are highlighted.
 
-- [How to manage Telegram accounts in TeleTraff?](/en/modules/account-manager/) — where proxies are assigned
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/) — the first task after binding
-- [Getting started](/en/getting-started/) — the full preparation order
-- [Security](/en/security/)
+**How is “Smart assignment” different from manual?**
+It finds accounts without a proxy itself and spreads them over free working proxies, showing the coverage percentage. It is faster when there are many accounts.
+
+**Which proxies should I pick for Telegram mailing and inviting?**
+From practice, per the [Telegram limits](https://teletraff.com/en/telegram-limits): mobile ones are best for warm-up and inviting, residential ones for mailing, server ones only for parsing. The IP country should match the country of the number, and the address is best kept permanent or rotated no more often than once every 10–60 minutes. TeleTraff accepts HTTPS, SOCKS5, HTTP and MTProto and checks that Telegram specifically is reachable through the proxy.
+
+**How many Telegram accounts can I put on one proxy?**
+The panel has no hard limit, but in practice it is better to keep up to three accounts per proxy, and five is already the edge. The panel highlights overloaded addresses in the accounts column.
+
+## How much the proxy center costs in TeleTraff
+
+The proxy center comes with every plan, including the free 3-day trial. Paid plans per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The proxies themselves are not included: upload your own or buy them in the panel's marketplace. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [Account manager](/en/modules/account-manager/)
+- [Account pools](/en/modules/account-pools/)
+- [Account warm-up](/en/modules/account-warmup/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official section page: [Proxy centre](https://teletraff.com/en/modules/proxy-center)
+Official module page: [teletraff.com/en/modules/proxy-center](https://teletraff.com/en/modules/proxy-center)

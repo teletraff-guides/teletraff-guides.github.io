@@ -1,180 +1,123 @@
 ---
-title: 'TeleTraff: How to run AI commenting in Telegram?'
-description: Running AI commenting in TeleTraff step by step — choosing sources, selecting new posts, writing the prompt, thread distribution and why targets get skipped.
-lastUpdated: 2026-08-01
+title: 'AI commenting in Telegram: setup, limits and pricing in TeleTraff (2026)'
+description: 'AI commenting in Telegram 2026: setup, post selection modes, limits and pricing in TeleTraff. AI comments under new channel posts from your accounts. 3 days free.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-AI commenting leaves comments under **new** posts of the channels you select, from your accounts.
-You set the sources, the post-selection rule and the instruction for the text — the panel watches
-for publications and comments on the matching ones.
+AI commenting in TeleTraff writes comments under fresh channel posts from your accounts. You pick the channels, the selection rule and the instruction for the text. The panel then watches for new posts and replies under them. A comment under a post that just went out sits at the top of the discussion, so more people see it than a reply under yesterday's post.
 
-Below is the working launch sequence. The module overview lives on the
-[AI commenting page](https://teletraff.com/en/modules/neurocommenting).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need before launch
+- Module page: [teletraff.com/en/modules/neurocommenting](https://teletraff.com/en/modules/neurocommenting)
+- What it is and what it costs: [teletraff.com/en/neurocommenting](https://teletraff.com/en/neurocommenting)
 
-- **Warmed-up accounts.** Telegram restricts fresh and empty ones fastest — start with
-  [warmup](/en/modules/account-warmup/).
-- **A proxy on every account.** Without one the account will not run — see the
-  [proxy centre](/en/modules/proxy-center/).
-- **Access to a language model** if the text is generated: the panel's shared provider or your own key.
-- **Channels with open comments.** If discussions are disabled, the channel is skipped.
+## What you get
 
-## How to launch
+- Comments go under new posts: on start the module records what has already been published and waits for fresh ones. If you need the archive, turn on “Existing first”.
+- Three ways to select posts: all matching, by keywords, random share.
+- The text is written by the AI model from your instruction, taken from templates, or mixed. If the model does not answer, the comment is not sent, and the panel never swaps in a canned placeholder.
+- You see the plan before the start: how many channels and actions each account gets. You can adjust the load in advance.
+- Pause and stop can be applied to a single account while the others keep working.
 
-<Steps>
+## Module at a glance
 
-1. **Select accounts and target channels.**
+| Parameter | Value |
+| --- | --- |
+| What gets commented | new posts after launch; optionally the latest posts of a channel (1–100 per channel) |
+| Where channels come from | list of usernames and links, a past run, a `t.me/addlist` folder, the accounts' own subscriptions |
+| Selection modes | all matching, by keywords, random share |
+| Text source | AI model, templates or mixed mode |
+| Joins | default pause 300 s (spread 210–390 s), up to 30 new joins per account per run |
+| Comment limit | 1–500 for the whole run, 0–500 per account, 0–200 per hour per account |
+| Daily limit and night break | none, the pace is set by the protection profile and your ceilings |
+| Needed before launch | warmed-up accounts, a proxy on each, access to a model (the panel's provider or your own key), channels with comments open |
 
-   One account runs one thread and watches a limited number of channels at a time — the panel shows
-   the cap during selection. If there are more channels than your accounts can carry, the extras
-   simply will not be picked up: add accounts rather than raising the pace on the current ones.
+## How to set up AI commenting in four steps
 
-   <figure>
-     <img src="/screenshots/neurocommenting-setup.webp" alt="TeleTraff AI commenting setup screen with selection scenario, accounts, target channels and text source" width="1264" height="1080" loading="lazy" />
-     <figcaption>Launch settings: selection scenario, accounts, target channels, text source and comment preview.</figcaption>
-   </figure>
+1. Choose accounts and channels with comments open. If discussions are off, the channel is skipped.
+2. Set the post selection and the prompt. Text source: AI model, templates or a mix.
+3. Check the allocation plan. It shows how many joins and comments each account will get.
+4. Start and watch the log by account and target.
 
-2. **Set the post-selection rule.**
+Telegram pushes new posts only to channel members. So the account first joins everything it is not in yet, and only then starts listening. A join is the most tightly limited action, so the panel shows in advance how many channels each account will take and how long that will take. Channels the account is already in are skipped without a request to Telegram. Accounts prepared with a folder from the account manager start on comments right away.
 
-   | Mode | What gets commented |
-   | --- | --- |
-   | All matching | every new post from the source |
-   | By keywords | only posts containing your words or phrases |
-   | Random share | a share of new posts, the proportion is yours to set |
+## Module interface
 
-3. **Choose the text source.**
+![AI commenting in TeleTraff: setup screen with the selection scenario, accounts, channels and comment preview](https://teletraff.com/modules/shots/en/neurocommenting-setup.webp)
 
-   **AI** — the connected model writes by your instruction. **Templates** — your pre-written text
-   is sent, no model needed. **Mixed** — the type is chosen by a set proportion and recorded
-   in the result.
+![AI commenting in TeleTraff: allocation plan of channels and joins across accounts](https://teletraff.com/modules/shots/en/neurocommenting-streams.webp)
 
-4. **Check the thread distribution.**
+![AI commenting in TeleTraff: runs tab with account states and the event log](https://teletraff.com/modules/shots/en/neurocommenting-threads.webp)
 
-   The panel builds a plan in advance: how many targets and actions fall to each account and which
-   sources are assigned to it. The load is visible before the start, so it can be rebalanced.
+## How to write a prompt so the comment reads like a person
 
-   <figure>
-     <img src="/screenshots/neurocommenting-streams.webp" alt="AI commenting thread distribution across accounts with target and action counts" width="1264" height="1080" loading="lazy" />
-     <figcaption>Thread distribution: how many targets and actions fall to each account.</figcaption>
-   </figure>
+- Say who is writing and why they read this channel. The reply then comes out on point, not neutral.
+- Ask for one or two sentences strictly on the post's topic. Long comments look unnatural.
+- Ban stock phrases like “nice” and “thanks for the post”: those are what give a bot away.
+- Do not ask for links. Comments with links collect reports fastest.
 
-5. **Start the job and watch the threads.**
+Ready-made starting points are on the [Telegram prompts](https://teletraff.com/en/telegram-prompts) page.
 
-   <figure>
-     <img src="/screenshots/neurocommenting-threads.webp" alt="AI commenting runs tab with thread states and an event log per account" width="1264" height="1080" loading="lazy" />
-     <figcaption>Runs: the state of every thread and an event log by account and target.</figcaption>
-   </figure>
+## Limits and platform rules
 
-</Steps>
-
-## Why the module only takes fresh posts
-
-On start it records what has already been published in the channel and then waits for new posts,
-polling the sources. It deliberately leaves older ones alone: a comment under a post that has just
-gone out sits at the top of the discussion and catches readers, while a reply under yesterday's post
-sinks down the thread.
-
-<Aside type="caution" title="A practical consequence">
-If your sources publish rarely, a short observation window will end **without a single comment**.
-That is not a failure — it means there were no matching posts.
-</Aside>
-
-## How to write the prompt
-
-- Describe who is writing and why they read this channel — the reply comes out meaningful
-  rather than neutral.
-- Ask for one or two sentences strictly on the topic of the post: long comments look unnatural.
-- Explicitly forbid filler like “great” and “thanks for the post” — that is exactly what gives a bot away.
-- Do not ask for links: comments with links collect complaints fastest.
-
-## A safe test run
-
-<Steps>
-
-1. Take **two warmed-up accounts** and **one channel of your own** with open comments.
-2. Set selection to “All matching” and the calmest pace profile.
-3. Publish a test post in the channel and wait for the comment.
-4. Read the text in the log: it should read like a human reply on the topic of the post.
-
-</Steps>
-
-This checks account access, model behaviour and prompt quality at once — without loading
-anyone else's channels.
-
-## Why a target may be skipped
-
-- No new posts appeared in the source during the observation window.
-- The post did not match the keywords or fall into the random share.
-- The account hit its daily action limit or is waiting out a pause between comments.
-- The model did not respond or returned empty text — no comment is sent.
-- Telegram restricted the action, or comments are closed on the target.
-
-The reason for each target is visible in the run results. Common scenarios are covered
-in [troubleshooting](/en/troubleshooting/).
-
-## How the module protects accounts
-
-The pace profile decides how fast an account works: the calmer the profile, the longer the pauses
-between comments, and every pause differs slightly from the previous one. The daily action limit
-and the night break are configured separately. If Telegram asks to wait (FloodWait), the thread
-pauses instead of pushing the account further.
+- If your sources post rarely, a run in “New only” mode can end without a single comment. That is not a failure, there were just no matching posts. If you need results right away, pick “Existing first”.
+- An account makes at most 30 new joins per run, and a channel together with its discussion group counts as two. Joining takes no more than 40% of the run window, and the rest goes to the next run.
+- Comments with links collect reports fastest.
+- Telegram may ask the account to wait (FloodWait). The account pauses and is not pushed any further.
+- Comment where the channel owner is fine with this kind of activity.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| Launching on accounts that were not warmed up | restrictions arrive fastest |
-| Too many channels per account | the extras simply are not picked up |
-| Identical text from every account | obvious to readers and to anti-spam alike |
-| Links in comments | the shortest path to complaints and restrictions |
+| No comments at all | no new posts came out during the watch window, or keyword selection filtered them all out |
+| The model did not answer | the comment is not sent, the reason stays in the results |
+| Target skipped | comments are closed on the target, the post did not pass selection, the account hit its ceiling or is waiting out a pause |
+| Launch on accounts that were not warmed up | Telegram restricts those fastest, [warm them up](/en/modules/account-warmup/) first |
+| The same text from every account | readers notice it, and so does anti-spam |
 
-## Limits, user consent and platform rules
+## Questions and answers
 
-Commenting takes place on someone else's ground, so it is worth settling the boundaries in advance:
+**Does AI commenting comment on old posts?**
+Yes, if you pick “Existing” or “Existing first” in the “Queue” switch. The module takes the latest posts of the channel, you set how many, up to 100. The default is “New only”.
 
-- Comment only where the channel owner does not object to such activity. Open discussions
-  are not consent to automated comments.
-- Telegram's rules and the rules of the specific community take precedence over panel settings.
-- The module does not bypass Telegram's restrictions: if comments are closed or the account is
-  limited, the panel shows it rather than forcing through.
-- Responsibility for the content of comments lies with the operator — an instruction to a model
-  does not remove that.
-
-See [Responsible use](/en/responsible-use/).
-
-## FAQ
-
-**Does the module comment on old posts?**
-No. On start it records what has already been published and then waits only for new posts.
-
-**What if the model does not respond?**
-No comment is sent and the reason stays in the results. A template placeholder is never substituted
-for a model reply, so one provider error does not turn into a series of identical comments.
+**How many channels can one account handle?**
+The panel does not cut the list. It splits it evenly between accounts: 20 channels on two accounts is 10 each. But an account makes at most 30 new joins per run. You can set your own ceiling with the “Maximum targets per account” slider, up to 500.
 
 **Can two accounts comment on the same post?**
-No. Within one job a post goes to a single account.
+No. Within one job a post goes to a single account and the others skip it.
 
 **Is Telegram Premium required?**
-Not for ordinary work. Premium is only needed for the comment to appear on behalf of a channel
-linked to the account.
+Not for normal work. Premium is only needed if the comment should appear from the channel linked to the account.
 
-**Can it work without an AI provider?**
-Yes, in template mode. AI and mixed modes require access to a model.
+**Can it run without an AI model?**
+Yes. In template mode your prepared text is sent. The “AI” and “Mixed” modes need model access: the panel's provider or your own key.
 
-**Is it obvious that a model writes the comments?**
-It depends on the instruction. Generic phrases, identical text and off-topic replies give
-automation away.
+**Is it noticeable that a bot is writing?**
+It depends on the instruction. Short on-topic replies look like ordinary comments. Generic phrases, identical text and off-topic answers give it away.
 
-## Related guides
+## How much AI commenting costs in TeleTraff
 
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/) — preparing accounts for commenting
-- [How to run a Telegram parser?](/en/modules/parsers/) — where to get the source list
-- [How to set up proxies for Telegram accounts?](/en/modules/proxy-center/) — a launch prerequisite
-- [Troubleshooting](/en/troubleshooting/) — what skips and FloodWait mean
+The module has no separate price. It comes with any paid plan. You pay for the number of accounts working at the same time in each module, per 30 days: up to 10 accounts $29, up to 50 accounts $59, up to 150 accounts $99. A full year upfront: $199, $399 or $990. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [Account warm-up](/en/modules/account-warmup/)
+- [Neurochat](/en/modules/ai-chat/)
+- [Parsers](/en/modules/parsers/)
+- [Proxy center](/en/modules/proxy-center/)
+- [DM mailing](/en/modules/messaging/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official module page: [AI commenting](https://teletraff.com/en/modules/neurocommenting)
+Official module page: [teletraff.com/en/modules/neurocommenting](https://teletraff.com/en/modules/neurocommenting)

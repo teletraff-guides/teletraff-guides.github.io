@@ -1,141 +1,109 @@
 ---
-title: 'TeleTraff: How to run a Telegram parser?'
-description: Running a parser in TeleTraff — choosing the source and result type, filters, collection statuses and using the saved dataset in other modules.
-lastUpdated: 2026-08-01
+title: 'Telegram parsing: members, channels, chats and messages parser in TeleTraff (2026)'
+description: 'Telegram parsing 2026: a parser for members, channels, chats and messages in TeleTraff. Filters, CSV and JSON export, handing the base off to mailing and inviting.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-Parsers collect available data from the sources you point them at and save it as datasets for
-further work. Almost every scenario starts with a dataset: inviting, messaging, story views
-and reactions all work from one.
+Almost any Telegram task starts with parsing: to write to someone, react or invite, you need a base first. TeleTraff parsers collect members of chats and channels, the channels and chats themselves by keywords, and contacts from messages. A ready base can go straight to mailing, the inviter, masslooking, reactions or AI commenting with one “Hand off to work” button.
 
-The module overview lives on the [parsers page](https://teletraff.com/en/modules/parsers).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need before launch
+- Module page: [teletraff.com/en/modules/parsers](https://teletraff.com/en/modules/parsers)
+- What it is and what it costs: [Telegram parsing](https://teletraff.com/en/telegram-parsing) · [members](https://teletraff.com/en/telegram-parsing/members) · [parsing and inviting](https://teletraff.com/en/telegram-parsing/parse-and-invite)
 
-- **Accounts with proxies** — collection runs on their behalf.
-- **A source your accounts can reach**: a channel, group or chat.
-- **A clear idea of which dataset type you need.** This is the main decision, and getting it wrong
-  costs the most.
+## What you get
 
-## Which dataset type to choose
+- Four parsers. “Members” collects people from groups, channels, messages and comments (a channel's audience and commenters are the same parser). “Channels” and “Chats” search by keywords, links and similar ones. “Messages” pulls contacts out of conversations: phones, @usernames, links, e-mails, crypto wallets.
+- Filters at the collection stage: activity, only with an @username, only Premium, gender, recently online (3 days, a week, a month), only public, minimum subscribers and comments, language. A live base is noticeably more responsive than a random crowd.
+- “Do not parse those I already know”: a repeat run brings only new records.
+- A time ceiling, “Stop after”: collection stops and saves everything it managed to gather.
+- Work with the base: view it, collect more into the same base, find similar ones, remove duplicates, merge, export to CSV, JSON or TXT.
 
-<Aside type="caution" title="The most common mistake">
-The inviter invites **people**, so it needs a dataset of users. AI commenting works with a **list
-of channels**. A dataset of the wrong type will not fit the module, and you find out while
-configuring the job.
-</Aside>
+## Module at a glance
 
-| Result type | Where it goes next |
+| Parameter | Value |
 | --- | --- |
-| Members and commenters | [inviting](/en/modules/inviting/), [messaging](/en/modules/messaging/), [story views](/en/modules/story-views/) |
-| Channels and groups | [AI commenting](/en/modules/neurocommenting/), [mass reactions](/en/modules/reactions/) |
-| Messages | topic analysis and source selection |
+| Parsers | “Members”, “Channels”, “Chats”, “Messages” |
+| Collection modes for channels and chats | “Search”, “Similar”, “Deep” (search and similar together, wider reach, slower) |
+| Message parser | pulls contacts and data; the full message text is not saved by default |
+| Result | a base on the “My datasets” tab: name, type, record count, date, source |
+| Where to hand the base | a base of people: inviter, mailing, masslooking; a base of channels: AI commenting, reactions, mailing, Neurochat, warm-up, reporter |
+| Export | CSV, JSON, TXT |
 
-## How to launch
+## How to collect a competitor's audience in four steps
 
-<Steps>
+1. Find the competitor's chats and channels with the “Chats” or “Channels” parser by your niche keywords. If you know one channel, the “Similar” mode finds its neighbours.
+2. Paste the links you found as sources into the “Members” parser. It collects chat members and people who comment under posts.
+3. Keep the live ones: the “Last seen” filter, “Username only”, “Premium only”.
+4. Press “Hand off to work” and open the [inviter](/en/modules/inviting/), [mailing](/en/modules/messaging/) or [masslooking](/en/modules/story-views/) with this base.
 
-1. **Choose the source and the result type.**
+If you would rather not parse channels from scratch, take a look at the [Telegram channel base](https://teletraff.com/en/telegram-base) on the site: channels and chats collected there by topic and country.
 
-   <figure>
-     <img src="/screenshots/parsers-setup.webp" alt="TeleTraff parser setup screen with source selection, result type and collection filters" width="1264" height="1080" loading="lazy" />
-     <figcaption>Parser settings: the source, the type of data collected and the selection filters.</figcaption>
-   </figure>
+## Module interface
 
-2. **Set the filters.**
+![Telegram parser in TeleTraff: the member parser launch form with sources, accounts and filters](https://teletraff.com/modules/shots/en/parsers-setup.webp)
 
-   Filters narrow the selection down to the records you will actually use. The tighter the filter,
-   the higher the share of usable targets in the final dataset — and the fewer limits you waste
-   in the next module.
+![Telegram parser in TeleTraff: the “My datasets” tab with name, type, record count and source](https://teletraff.com/modules/shots/en/parsers-datasets.webp)
 
-3. **Check the pre-launch plan and available accounts.**
+## Limits and platform rules
 
-4. **Start the collection and watch the status.**
-
-   | Status | What it means |
-   | --- | --- |
-   | Queued | the job was accepted and waits for a free account |
-   | Running | collection is in progress, the record counter grows |
-   | Done | collection finished completely |
-   | Partial | part of the data was collected, the rest was unavailable |
-   | Awaiting continuation | collection is paused and will continue later |
-   | Has errors | some sources did not return data |
-
-5. **Open the saved dataset and assess it.**
-
-   Look beyond the record count at how usable they are: the share of closed profiles differs
-   several-fold between sources.
-
-</Steps>
-
-## A safe test run
-
-<Steps>
-
-1. Take **one account** and **a small open chat** it can reach.
-2. Collect members with no filters.
-3. Run the dataset through [inviting](/en/modules/inviting/) on **10–15 targets**.
-4. Look at the success share: that is the real quality of the source, not the dataset size.
-
-</Steps>
-
-## Why there are fewer records than expected
-
-- Some data is not available to the account doing the collecting.
-- The source limits what it returns to everyone.
-- Filters removed more than expected.
-- Duplicates are not saved twice.
+- The parser collects only available data: what Telegram shows the account.
+- Collecting a large base takes hours, so set the “Stop after” ceiling.
+- Use collected contacts within Telegram's rules and the law of your country. Do not write to people for whom your message is off topic.
 
 ## Common mistakes
 
-| Mistake | What happens |
+| Situation | What happens |
 | --- | --- |
-| A dataset of the wrong type | the module will not accept it during configuration |
-| Judging a dataset by record count | size does not equal usability |
-| Collecting without filters for a narrow task | the next module's limits go on irrelevant targets |
-| One source for a whole campaign | the audience comes out uniform and burns out fast |
+| Collected everyone with no filters | the base holds many inactive people, response is lower |
+| Parsing “Channels” for the inviter | the inviter needs a base of people, not channels: collect members first |
+| A repeat collection from the same sources | turn on “Do not parse those I already know”, otherwise you get duplicates |
 
-## Limits, user consent and platform rules
+## Questions and answers
 
-Parsing works with personal data even when it is public.
+**What do I use to collect commenters and a channel's audience in Telegram?**
+The “Members” parser. Chat members, a channel's audience and commenters under posts are one parser: it collects people from groups, channels, messages and comments.
 
-- Collect only what the task genuinely needs, and do not keep it longer than necessary.
-- Data being open does not make it yours: data-protection law applies regardless of where the data
-  came from.
-- The panel collects what is **available** — what the source already shows the account. It does not
-  crack open closed data.
-- Telegram's rules take precedence over job settings.
+**How do I collect an active base, not a dead one?**
+The “Last seen” filter keeps those who were online in the last 3 days, a week or a month. Next to it are “Username only”, “Photo only” and “Premium only”. Such people open DMs and react more often.
 
-See [Responsible use](/en/responsible-use/).
+**How long does collection take?**
+It depends on the volume and sources, and on a large base it takes hours. To avoid waiting forever, set “Stop after”: collection stops on time and saves what it gathered.
 
-## FAQ
+**What do I do with a ready base?**
+Hand it off to work with the button from the list of bases, collect more into it, find similar sources, remove duplicates, merge it with another base or export to CSV, JSON, TXT.
 
-**How does a member dataset differ from a channel dataset?**
-The first contains people and suits inviting and messaging. The second contains venues and suits
-commenting and reactions.
+**Can I avoid collecting the same people again?**
+Yes, the “Do not parse those I already know” switch excludes what is already collected or the selected bases.
 
-**Can one dataset be used in several jobs?**
-Yes, a saved dataset is available for repeated selection.
+**How do I choose a parser for a Telegram audience and chats?**
+Look at what exactly it collects (members, channels, chats, messages), whether it has liveness filters (last seen, Premium, @username), whether it can skip people already collected, whether it limits collection time and whether you can hand the base off to work right away. TeleTraff has four parsers, filters at the collection stage, the “Do not parse those I already know” switch, the “Stop after” ceiling, export to CSV, JSON and TXT and the “Hand off to work” button. It is a cloud panel, so there is no program to install on your computer.
 
-**Why does the dataset hold fewer records than the source has members?**
-What is available to the account is collected, duplicates are not repeated, and filters remove
-part of the records.
+**How do I build a base of Telegram chats for mailing and inviting?**
+The “Chats” parser searches groups by keywords and links. The result lands on the “My datasets” tab. In [chat broadcast](/en/modules/chat-broadcast/) you pick the parsing base as the “List” source. If you need people, not chats, take the links you found as sources for the “Members” parser.
 
-**Does the parser collect private data?**
-No. It collects what the source already shows the account.
+## How much parsing costs in TeleTraff
 
-**What does the “Partial” status mean?**
-Part of the data was collected and the rest turned out to be unavailable. This is not a failure.
+The module has no separate price. Parsers come with any paid plan. Per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The size of the collected base does not affect the price. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
 
-## Related guides
+## Related modules
 
-- [How to run inviting in Telegram?](/en/modules/inviting/) — the main consumer of people datasets
-- [How to run messaging in Telegram?](/en/modules/messaging/) — the second consumer
-- [How to run AI commenting in Telegram?](/en/modules/neurocommenting/) — consumer of channel lists
+- [Inviter](/en/modules/inviting/)
+- [DM mailing](/en/modules/messaging/)
+- [Masslooking](/en/modules/story-views/)
+- [AI commenting](/en/modules/neurocommenting/)
+- [Mass reactions](/en/modules/reactions/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
 - [Responsible use](/en/responsible-use/)
 
 ---
 
-Official module page: [Telegram parsers](https://teletraff.com/en/modules/parsers)
+Official module page: [teletraff.com/en/modules/parsers](https://teletraff.com/en/modules/parsers)

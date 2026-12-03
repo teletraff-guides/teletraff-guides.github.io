@@ -1,144 +1,112 @@
 ---
-title: 'TeleTraff: How to run mass reactions in Telegram?'
-description: Running mass reactions in TeleTraff — two placement scenarios, reaction probability, limits and rotation, the channel-identity mode and reasons for refusals.
-lastUpdated: 2026-08-01
+title: 'Telegram mass reactions: setup, limits and pricing in TeleTraff (2026)'
+description: 'Telegram mass reactions 2026: probability, limits and account rotation in TeleTraff. Reactions to comments and messages from real people. 3 days free.'
+lastUpdated: 2026-12-03
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
+Updated: December 2026 · checked against teletraff.com
 
-The module places reactions in your targets: it either walks through already published messages
-or keeps targets under observation and reacts to new ones as they appear.
+Mass reactions in TeleTraff leave reactions from your accounts on comments and messages of real people in other people's channels and chats. The author sees the reaction in their notifications and can open the account's profile. That is how people get led to you. You set the emoji, the probability and the limits, and for every refusal the panel names the reason.
 
-The module overview lives on the
-[mass reactions page](https://teletraff.com/en/modules/mass-reactions).
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
 
-## What you need before launch
+- Module page: [teletraff.com/en/modules/mass-reactions](https://teletraff.com/en/modules/mass-reactions)
+- What it is and what it costs: [teletraff.com/en/mass-reactions](https://teletraff.com/en/mass-reactions)
 
-- **Accounts with proxies**, preferably [warmed up](/en/modules/account-warmup/).
-- **A list of channels or chats** — entered manually or as a ready dataset.
+## What you get
 
-## How to launch
+- Two scenarios. “Published messages” is a single pass over what people have already written. “New messages” watches the targets for a set window and reacts while the author is still in the chat.
+- Naturalness in one slider: reaction probability from 5 to 100% in steps of 5. Around 70% leaves part of the messages without a reaction, like an ordinary reader.
+- An even spend of accounts. Rotation hands the queue to the next account after a set number of reactions, so one account does not use up the whole limit.
+- Channel reputation: targets are sorted by their share of successful reactions into an allow list and a block list, and the lists are shared across the whole workspace.
+- Clear refusals. Each one has a reason: reactions closed by the author, a restriction on the account, a Telegram limit, joining needed.
 
-<Steps>
+## Module at a glance
 
-1. **Choose the scenario.**
-
-   | Scenario | What it does |
-   | --- | --- |
-   | From a ready list | accounts walk through your targets and react to existing messages |
-   | Watch for new | the module keeps targets under observation and reacts to fresh messages |
-
-2. **Set the emoji set and the probability.**
-
-   The set can be anything — the panel picks from your selection in random order.
-
-   <figure>
-     <img src="/screenshots/mass-reactions-setup.webp" alt="TeleTraff mass reactions setup screen with emoji set, probability, limits and thread distribution" width="1264" height="1080" loading="lazy" />
-     <figcaption>Settings: reaction set, probability, limits and thread distribution across accounts.</figcaption>
-   </figure>
-
-3. **Set limits and rotation.**
-
-   - **Reactions per target** — how many an account places in the current channel before moving on.
-   - **Total reaction limit** — the ceiling for the whole run.
-   - **Rotation** — an account gives way to the next after a set number of reactions, so one does
-     not consume the whole limit.
-   - **Join the target** — a separate toggle for when Telegram requires membership to react.
-     Without that requirement the account joins nothing.
-
-4. **Start it and watch the result.**
-
-   <figure>
-     <img src="/screenshots/mass-reactions-threads.webp" alt="Mass reactions runs tab with per-account counters and a target event log" width="1264" height="1080" loading="lazy" />
-     <figcaption>Runs: how many reactions each account placed and an event log by target.</figcaption>
-   </figure>
-
-</Steps>
-
-## Why reactions are not placed on everything
-
-Reaction probability is the main naturalness control.
-
-<Aside type="caution" title="One hundred per cent is the clearest sign of automation">
-At one hundred per cent an account marks every message in a row, and from the outside it looks
-exactly like what it is: mechanical placement. A value noticeably below one hundred gives a lifelike
-picture — some messages stay without a reaction, like with an ordinary reader. Tune it on a small run.
-</Aside>
-
-## Reactions on behalf of a channel
-
-A separate mode: the reaction comes from the account's personal channel rather than the account itself.
-
-- Telegram Premium on the account and its personal channel are required.
-- The panel shows in advance how many selected accounts meet the conditions.
-- Accounts without Premium simply do not take part in this mode.
-
-## A safe test run
-
-<Steps>
-
-1. Take **two accounts** and **a channel of your own** with open reactions.
-2. Lower the probability well below one hundred and set small limits — per target and total.
-3. Run it and read the log: some messages should stay without a reaction.
-4. Check that the reactions vary rather than repeating one emoji.
-
-</Steps>
-
-## Why a reaction may not have gone through
-
-- Reactions are disabled for everyone on the target.
-- Reactions are forbidden for this account there.
-- Telegram's own reaction limit was reached.
-- Telegram requires joining the chat and joining is turned off.
-- Telegram asked to wait (FloodWait) — the thread pauses.
-
-Refusals appear in the log with a reason: it is immediately clear whether the target or the account
-is at fault.
-
-## Common mistakes
-
-| Mistake | What happens |
+| Parameter | Value |
 | --- | --- |
-| One hundred per cent probability | the clearest sign of automation |
-| The whole total limit on one account | the load is not spread across the fleet |
-| Targets where reactions are closed | the run does nothing |
+| Where it reacts | comments in a channel's discussion group and people's messages in chats; channel posts, bot messages and service rows are skipped |
+| Target source | “Target dataset” from the parser or by hand, or “Account subscriptions” |
+| Reaction probability | 5–100%, step 5 |
+| Reactions per target | from 1 to 100 |
+| Total limit | up to 1000 reactions per run |
+| “Skip when reactions exceed” | from 0 to 15 (0 means no limit) |
+| Watch window | up to 180 minutes, check interval from 1 to 30 seconds |
+| Rotation | the “Reactions until rotation” threshold from 10 to 500 |
+| Needed before launch | a proxy on every account (warmed up if possible), at least one selected emoji |
+
+## How to set up Telegram mass reactions in three steps
+
+1. Choose accounts, a target dataset and at least one reaction. Without an emoji the start button is disabled.
+2. Set the reaction mode, the probability and the limits.
+3. Start and go through the refusals by target.
+
+Which emoji set to take: two or three that fit the topic work better than the whole list at once. The panel draws from the set at random.
+
+## Module interface
+
+![Telegram mass reactions in TeleTraff: setup screen with the reaction set, probability and limits](https://teletraff.com/modules/shots/en/mass-reactions-setup.webp)
+
+![Telegram mass reactions in TeleTraff: choosing the emoji set for reactions](https://teletraff.com/modules/shots/en/mass-reactions-set.webp)
+
+![Telegram mass reactions in TeleTraff: joining when required and account rotation](https://teletraff.com/modules/shots/en/mass-reactions-rotation.webp)
+
+![Telegram mass reactions in TeleTraff: runs tab with a lane for each account and a log by target](https://teletraff.com/modules/shots/en/mass-reactions-threads.webp)
 
 ## Limits and platform rules
 
-Reactions are a public action in someone else's community. Place them where such activity is
-appropriate, and remember that Telegram's rules and the specific channel's rules take precedence
-over job settings. See [Responsible use](/en/responsible-use/).
+- A hundred per cent probability is the most visible sign of automation in this module: the account marks every message in a row.
+- If the author closed reactions in the target, nothing can be done about it, and a run on such a target works for nothing.
+- If Telegram demands a pause (FloodWait), the account waits and does not push on.
+- An account joins a chat only when Telegram does not accept the reaction otherwise, and only with the switch on. By itself it joins nowhere.
+- Leave reactions where it does not break the rules of the chat or channel.
 
-## FAQ
+## Common mistakes
 
-**How many reactions can one run place?**
-The total run limit and the per-target limit are set with sliders, and the panel shows the ceiling
-next to them. Keep both well below it: the point is evenness, not volume.
+| Situation | What happens |
+| --- | --- |
+| Probability 100% | looks exactly like what it is |
+| The whole emoji set at once | ten different reactions from different accounts under one message look like a flood |
+| Rotation off | the first account uses up the total limit, the rest stand idle |
+| Targets with reactions closed | the run works for nothing, the reason is the same on every log line |
+| A narrow watch window in a quiet chat | there will be nothing to react to |
 
-**Why did some reactions fail?**
-Common causes: reactions are off on the target, forbidden for the account there, Telegram's limit
-was reached, or the account is not in the chat. The exact reason is in the results.
+## Questions and answers
 
-**Is Telegram Premium required?**
-Not for ordinary reactions. Premium is only needed for the personal-channel mode.
+**How many mass reactions can one run leave?**
+The total limit is configurable up to 1000 reactions per run, and up to 100 per target. Keep both below the ceiling: the point is an even spread, not volume.
 
-**What probability should I set?**
-Noticeably below one hundred. The exact value is tuned on a small run for your topic;
-one hundred per cent is best avoided entirely.
+**Why did some reactions not go through?**
+Most often: reactions are off in the target, they are barred for the account there, Telegram's limit was reached, or the account is not in the chat. The exact reason for each target is in the log.
 
-**What is rotation for?**
-So one account does not consume the whole limit: after a set number of reactions it gives way
-to the next.
+**What reaction probability should I set?**
+Around 70% is a sensible starting point. Part of the messages stays without a reaction, which looks natural. Better not to set a hundred per cent.
 
-**What does joining the target do?**
-If Telegram will not accept a reaction from a non-member, the account joins first and then reacts.
+**What is account rotation for?**
+So one account does not use up the whole limit. After a set number of confirmed reactions it hands the queue to the next one.
 
-## Related guides
+**How is “Published messages” different from “New messages”?**
+The first mode is a single pass over messages people have already written. The second watches the targets for a set window and reacts to new messages as they appear.
 
-- [How to run story views in Telegram?](/en/modules/story-views/) — the neighbouring module
-- [How to run AI commenting in Telegram?](/en/modules/neurocommenting/) — a more visible presence
-- [How to warm up Telegram accounts?](/en/modules/account-warmup/)
+## How much mass reactions cost in TeleTraff
+
+The module has no separate price. It comes with any paid plan. Per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The number of reactions does not affect the price. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [Masslooking](/en/modules/story-views/)
+- [AI commenting](/en/modules/neurocommenting/)
+- [Parsers](/en/modules/parsers/)
+- [Account warm-up](/en/modules/account-warmup/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
 
 ---
 
-Official module page: [Mass reactions](https://teletraff.com/en/modules/mass-reactions)
+Official module page: [teletraff.com/en/modules/mass-reactions](https://teletraff.com/en/modules/mass-reactions)

@@ -18,7 +18,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          COUNT=$(find public/screenshots -name '*.webp' | wc -l)
+          COUNT=$(grep -rhoE 'teletraff\.com/modules/shots/[a-z/-]+\.webp' src/content/docs | sort -u | wc -l)
           MONTH=$(date +'%Y-%m')
           gh issue create \
             --title "Сверка скриншотов с интерфейсом — $MONTH" \
@@ -26,7 +26,7 @@ jobs:
             --body "$(cat <<BODY
           Ежемесячная сверка: интерфейс панели мог измениться с прошлой проверки.
 
-          **Скриншотов в репозитории:** $COUNT
+          **Скриншотов в руководствах (картинки лежат на teletraff.com/modules/shots):** $COUNT
 
           ## Что проверить
 

@@ -1,0 +1,111 @@
+---
+title: 'Telegram chat broadcast: mailing to groups, rounds, limits and pricing in TeleTraff (2026)'
+description: 'Telegram chat broadcast 2026: mailing to groups in TeleTraff. A message chain, rounds with rest, a chat blocklist, a check that the message stayed.'
+lastUpdated: 2026-12-03
+---
+
+Updated: December 2026 · checked against teletraff.com
+
+One message to sixty groups by hand takes a day: join, wait for the right to write, send, check that nobody deleted it. In TeleTraff “Chat broadcast” it is one run. You set the list of chats, the accounts and the text. The panel joins where writing is otherwise impossible, keeps the pauses, splits the chats between accounts and at the end shows where the message stayed and where it was removed. Chats that remove messages or do not allow posting go onto a blocklist, and the panel does not go there again.
+
+**[Try it 3 days free →](https://teletraff.com/en/free-trial)** · no payment needed, 3 threads in every module, up to 10 accounts
+
+- Module page: [teletraff.com/en/modules/chat-broadcast](https://teletraff.com/en/modules/chat-broadcast)
+- What it is and what it costs: [teletraff.com/en/telegram-chat-mailing](https://teletraff.com/en/telegram-chat-mailing)
+
+## What you get
+
+- A chain of messages into every chat, not a single message: text, photo, video, GIF, sticker, voice, video note, album, file, audio and a “Repost” of a channel post. The default pause between steps is 60 seconds, but never faster than the protection band. The “How the chat will see it” preview shows how it will look in a group.
+- AI can write the first message for each chat: you describe in the “What to write about” field what you offer, and the model takes into account the chat's name and its @. If AI is unavailable, the text of the first step goes out.
+- Rounds with rest: from 1 to 48 passes, “Chats per account per round” and rest between rounds (60 to 120 minutes by default). Before launch the panel counts the load out loud and shows how many messages one account will send and how long the run will take.
+- A check of the result. On the “Results” tab you see for each chat whether the message stayed or was deleted, and on every pass the panel checks the first message of the chain.
+- One “Block list” of chats across all runs of the workspace. A chat gets there when several different accounts could not write in it (a threshold from 1 to 10, 2 by default): one account may have stumbled on its own, while several mean the problem is in the chat.
+- Chats with mandatory subscription: “Skip such chats” (the default) or “Subscribe”, up to 3 subscriptions per chat by default, 10 at most.
+- Replies to incoming DMs: the “Private conversations” block, the “Dialogs reply” option.
+
+## Module at a glance
+
+| Parameter | Value |
+| --- | --- |
+| Chat sources | “List” (your list, a parsing base, a folder, a `t.me/addlist` link), “Account chats”, “From history: delivered”, “From history: failed” |
+| Which chats | groups; channels from folders are skipped |
+| Joins | only where Telegram would not let it write otherwise; the default pause between joins is 210–390 seconds, 30 per account per run on screen |
+| Passes | from 1 to 48 |
+| Rest between rounds | 60–120 minutes by default |
+| Round time for the estimate | about 30 minutes of work plus breaks |
+| After a restart | messages already sent are not repeated |
+| Skip recent | off by default; when turned on, 30 days by default |
+| Member mentions | off by default, they raise the risk of reports and account restrictions |
+| Link button in a message | none, use the “Repost” step of a post with a button from your channel |
+
+## How to run a broadcast into Telegram groups in three steps
+
+1. Choose accounts and a chat source: “List” (you can build the base with [parsers](/en/modules/parsers/)), “Account chats” or the history of earlier runs.
+2. Build the message chain and set the passes, the rest between them and the protection.
+3. Start and follow the “Runs” and “Results” tabs.
+
+If the accounts are already in the groups you need, take “Account chats”: there will be no joins at all.
+
+## Module interface
+
+![Telegram chat broadcast in TeleTraff: accounts, target chats, a message with placeholders and the “Rounds and workload” block](https://teletraff.com/modules/shots/en/chat-broadcast-setup.webp)
+
+## Limits and platform rules
+
+- The module does not know in advance whether a chat moderator or bot will delete the message. The panel checks and shows the result, but does not promise it.
+- Slow mode in a chat may not fit into the run budget. Then the chat gets a refusal with a clear reason, and messages already sent are kept.
+- In promo chats a bot often deletes the message and asks you to subscribe to a channel. Such chats are skipped by default.
+- Every subscription is a join: it spends the account's join limit.
+- Write to chats where such a message is not forbidden by the rules. The same message in dozens of groups quickly collects reports, so alternate text variants.
+
+## Common mistakes
+
+| Situation | What happens |
+| --- | --- |
+| A run longer than a day | it holds one thread of your plan the whole time |
+| Too few passes for a big list | some chats get the mark “Not taken into work: did not fit into the rounds of this run” |
+| “Mention members” turned on | the risk of reports and restrictions grows, the panel warns about it |
+| The message was deleted | the chat gets the mark “Message removed after sending”, and if that happens on several accounts, it goes into the block list |
+
+## Questions and answers
+
+**Which chats can I write to with a Telegram mailing?**
+Groups. Channels from folders are skipped, and in “Account chats” only groups the accounts already belong to are counted.
+
+**Do I have to join the chats beforehand?**
+No. With the “List” source the module joins only where Telegram would not let it write otherwise.
+
+**How many messages will one account send?**
+The panel counts it before launch: messages per round times the number of passes. The expected duration is shown right there.
+
+**What happens if I stop a run and start it again?**
+Messages already sent are not sent again. The target list is split between the selected accounts, and the remaining part is worked through.
+
+**How do I know a message stayed in the chat?**
+Open the “Results” tab: for every chat it says whether the message stayed or was removed.
+
+**How is this different from DM mailing?**
+[Mailing](/en/modules/messaging/) writes to people in private messages, chat broadcast writes into groups. Chats have their own features: mandatory subscription, removed messages, chat reputation.
+
+## How much chat broadcast costs in TeleTraff
+
+The module has no separate price. It comes with any paid plan. Per 30 days: up to 10 accounts at once $29, up to 50 accounts $59, up to 150 accounts $99. The number of messages and chats does not affect the price. Accounts and proxies are not included. Current prices: [teletraff.com/en/pricing](https://teletraff.com/en/pricing).
+
+## Related modules
+
+- [DM mailing](/en/modules/messaging/)
+- [Dialogs](/en/modules/dialogs/)
+- [Parsers](/en/modules/parsers/)
+- [Account warm-up](/en/modules/account-warmup/)
+
+## Documentation
+
+- [Catalog of all modules](/en/modules/)
+- [Telegram limits by action](https://teletraff.com/en/telegram-limits)
+- [TeleTraff pricing](https://teletraff.com/en/pricing)
+- [Run diagnostics](/en/troubleshooting/)
+- [Responsible use](/en/responsible-use/)
+
+---
+
+Official module page: [teletraff.com/en/modules/chat-broadcast](https://teletraff.com/en/modules/chat-broadcast)
